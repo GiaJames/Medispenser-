@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./PatientSetup.css";
+import { API_URL } from "../../config";
 
 type Medication = {
   id: number;
@@ -71,7 +72,7 @@ function PatientSetup() {
     try {
       // Create account
       const registerResponse = await fetch(
-        "http://localhost:3000/auth/register",
+        "http://:3000/auth/register",
         {
           method: "POST",
           headers: {
@@ -98,7 +99,7 @@ function PatientSetup() {
 
       // Automatically log them in
       const loginResponse = await fetch(
-        "http://localhost:3000/auth/login",
+        `${API_URL}/auth/login`,
         {
           method: "POST",
           headers: {
@@ -239,7 +240,7 @@ function PatientSetup() {
 
   try {
     const response = await fetch(
-      "http://localhost:3000/patient/setup",
+      `${API_URL}/patient/setup`,
       {
         method: "POST",
 

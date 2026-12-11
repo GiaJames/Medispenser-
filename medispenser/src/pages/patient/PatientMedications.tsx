@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "./PatientMedications.css";
+import "./PatientPages.css";
+import { API_URL } from "../../config";
 
 type Medication = {
   id: number;
@@ -60,8 +61,7 @@ function PatientMedications() {
     }
 
     try {
-      const response = await fetch(
-        "http://localhost:3000/patient/medications",
+      const response = await fetch(`${API_URL}/patient/medications`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -155,8 +155,8 @@ function PatientMedications() {
     }
 
     const url = editingId
-      ? `http://localhost:3000/patient/medications/${editingId}`
-      : "http://localhost:3000/patient/medications";
+      ? `${API_URL}/patient/medications/${editingId}`
+      : `${API_URL}/patient/medications`;
 
     try {
       const response = await fetch(url, {
@@ -236,7 +236,7 @@ function PatientMedications() {
 
     try {
       const response = await fetch(
-        `http://localhost:3000/patient/medications/${id}`,
+        `${API_URL}/patient/medications/${id}`,
         {
           method: "DELETE",
 

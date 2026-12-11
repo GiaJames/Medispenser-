@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./PatientHome.css";
-
+import { API_URL } from "../../config";
 type Medication = {
   id: number;
   name: string;
@@ -60,8 +60,7 @@ function PatientHome() {
       }
 
       try {
-        const response = await fetch(
-          "http://localhost:3000/patient/dashboard",
+        const response = await fetch(`${API_URL}/patient/dashboard`,
           {
             method: "GET",
             headers: {
