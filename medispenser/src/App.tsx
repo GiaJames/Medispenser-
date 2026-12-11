@@ -8,6 +8,8 @@ import PatientHome from "./pages/patient/PatientHome";
 
 import CaregiverSetup from "./pages/caregiver/CaregiverSetup";
 import PatientMedications from "./pages/patient/PatientMedications";
+import PatientReminders from "./pages/patient/PatientReminders";
+import PatientSettings from "./pages/patient/PatientSettings";
 function App() {
   return (
     <Routes>
@@ -36,7 +38,17 @@ function App() {
       <Route
         path="/patient/medications"
         element={<PatientMedications />}
-/>
+      />
+      <Route
+        path="/patient/reminders"
+        element={<PatientReminders />}
+      />
+
+      <Route
+        path="/patient/settings"
+        element={<PatientSettings />}
+      />
+      
     </Routes>
   );
 }
