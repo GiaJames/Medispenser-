@@ -212,11 +212,20 @@ function PatientHome() {
             Medications
           </button>
 
-          <button className="home-nav-link">
+          <button
+            className="home-nav-link"
+            onClick={() =>
+              navigate("/patient/reminders")
+            }
+          >
             Reminders
           </button>
 
-          <button className="home-nav-link">
+          <button className="home-nav-link"
+          onClick={() =>
+              navigate("/patient/settings")
+            }>
+            
             Settings
           </button>
         </nav>

@@ -72,7 +72,7 @@ function PatientSetup() {
     try {
       // Create account
       const registerResponse = await fetch(
-        "http://:3000/auth/register",
+        `${API_URL}/auth/register`,
         {
           method: "POST",
           headers: {

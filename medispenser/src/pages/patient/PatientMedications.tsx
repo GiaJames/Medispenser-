@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "./PatientPages.css";
+import "./PatientMedicaitons.css";
 import { API_URL } from "../../config";
 
 type Medication = {
@@ -263,22 +263,23 @@ function PatientMedications() {
     }
   };
 
-  const formatTime = (
-    time: string
-  ) => {
-    const [hourString, minute] =
-      time.split(":");
+  const formatTime = (time: string) => {
+  if (!time) {
+    return "No time set";
+  }
 
-    const hour =
-      Number(hourString);
+  const parts = time.split(":");
 
-    const period =
-      hour >= 12 ? "PM" : "AM";
+  const hour = Number(parts[0]);
 
-    return `${
-      hour % 12 || 12
-    }:${minute} ${period}`;
-  };
+  const minute =
+    parts[1] ?? "00";
+
+  const period =
+    hour >= 12 ? "PM" : "AM";
+
+  return `${hour % 12 || 12}:${minute} ${period}`;
+};
 
   const logout = () => {
     localStorage.removeItem("token");
