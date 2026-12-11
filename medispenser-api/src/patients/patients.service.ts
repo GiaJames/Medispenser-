@@ -270,4 +270,132 @@ export class PatientsService {
       },
     };
   }
+  async getMedications(userId: number) {
+  const medications = await this.em.find(
+    Medication,
+    {
+      patientId: userId,
+    },
+    {
+      orderBy: {
+        scheduledTime: "ASC",
+      },
+    },
+  );
+
+  return medications;
+}
+
+async addMedication(
+  userId: number,
+  data: {
+    name: string;
+    dosageAmount: number;
+    dosageUnit: string;
+    scheduledTime: string;
+    countRemaining: number;
+  },
+) {
+  if (!data.name || !data.scheduledTime) {
+    throw new BadRequestException(
+      "Medication name and scheduled time are required.",
+    );
+  }
+
+  const medication = this.em.create(
+    Medication,
+    {
+      patientId: userId,
+      name: data.name,
+      dosageAmount: Number(data.dosageAmount),
+      dosageUnit: data.dosageUnit,
+      scheduledTime: data.scheduledTime,
+      countRemaining: Number(data.countRemaining),
+      createdAt: new Date(),
+    },
+  );
+
+  await this.em.persist(medication).flush();
+
+  return medication;
+}
+
+async updateMedication(
+  userId: number,
+  medicationId: number,
+  data: {
+    name?: string;
+    dosageAmount?: number;
+    dosageUnit?: string;
+    scheduledTime?: string;
+    countRemaining?: number;
+  },
+) {
+  const medication = await this.em.findOne(
+    Medication,
+    {
+      id: medicationId,
+      patientId: userId,
+    },
+  );
+
+  if (!medication) {
+    throw new NotFoundException(
+      "Medication not found.",
+    );
+  }
+
+  if (data.name !== undefined) {
+    medication.name = data.name;
+  }
+
+  if (data.dosageAmount !== undefined) {
+    medication.dosageAmount =
+      Number(data.dosageAmount);
+  }
+
+  if (data.dosageUnit !== undefined) {
+    medication.dosageUnit =
+      data.dosageUnit;
+  }
+
+  if (data.scheduledTime !== undefined) {
+    medication.scheduledTime =
+      data.scheduledTime;
+  }
+
+  if (data.countRemaining !== undefined) {
+    medication.countRemaining =
+      Number(data.countRemaining);
+  }
+
+  await this.em.flush();
+
+  return medication;
+}
+
+async deleteMedication(
+  userId: number,
+  medicationId: number,
+) {
+  const medication = await this.em.findOne(
+    Medication,
+    {
+      id: medicationId,
+      patientId: userId,
+    },
+  );
+
+  if (!medication) {
+    throw new NotFoundException(
+      "Medication not found.",
+    );
+  }
+
+  await this.em.remove(medication).flush();
+
+  return {
+    message: "Medication deleted successfully.",
+  };
+}
 }
