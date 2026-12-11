@@ -204,7 +204,12 @@ function PatientHome() {
             Dashboard
           </button>
 
-          <button className="home-nav-link">
+          <button
+            className="home-nav-link"
+            onClick={() =>
+              navigate("/patient/medications")
+            }
+          >
             Medications
           </button>
 
@@ -373,9 +378,14 @@ function PatientHome() {
                 </p>
               </div>
 
-              <button className="patient-text-button">
-                View All
-              </button>
+              <button
+              className="patient-text-button"
+              onClick={() =>
+                navigate("/patient/medications")
+              }
+            >
+              View All
+            </button>
             </div>
 
 
@@ -450,7 +460,7 @@ function PatientHome() {
 
                 <button
                   onClick={() =>
-                    navigate("/setup/patient")
+                    navigate("/patient/medications")
                   }
                 >
                   Add Medication

@@ -7,7 +7,7 @@ import PatientSetup from "./pages/patient/PatientSetup";
 import PatientHome from "./pages/patient/PatientHome";
 
 import CaregiverSetup from "./pages/caregiver/CaregiverSetup";
-
+import PatientMedications from "./pages/patient/PatientMedications";
 function App() {
   return (
     <Routes>
@@ -32,6 +32,11 @@ function App() {
         path="/patient/home"
         element={<PatientHome />}
       />
+
+      <Route
+        path="/patient/medications"
+        element={<PatientMedications />}
+/>
     </Routes>
   );
 }
