@@ -5,7 +5,7 @@
 
 const char* WIFI_SSID     = "Wokwi-GUEST";
 const char* WIFI_PASSWORD = "";
-const char* BASE_URL      = "https://medispenser-api-latest.onrender.com";
+const char* BASE_URL      = "https://medispenser-api.onrender.com";
 const char* DEVICE_SERIAL = "DISPENSER001";
 
 const int SERVO_PIN  = 18;
