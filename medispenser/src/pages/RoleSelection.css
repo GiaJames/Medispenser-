@@ -1,0 +1,179 @@
+.role-page {
+  min-height: 100vh;
+  background: #f6f2e9;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+
+  font-family: Arial, sans-serif;
+  color: #1f1f1f;
+}
+
+.role-card {
+  width: min(1000px, 92%);
+  max-width: none;
+
+  background: #fffdf8;
+
+  padding: 48px;
+
+  border-radius: 28px;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+.back-button {
+  background: none;
+  border: none;
+
+  color: #0d6b63;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  padding: 0;
+  margin-bottom: 24px;
+}
+
+.role-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.role-logo {
+  width: 56px;
+  height: 56px;
+
+  margin: 0 auto 18px;
+
+  border-radius: 17px;
+
+  background: #0d6b63;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 26px;
+}
+
+.role-label {
+  margin: 0 0 8px;
+
+  color: #0d6b63;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.role-header h1 {
+  margin: 0;
+
+  font-size: 27px;
+  line-height: 1.15;
+}
+
+.role-description {
+  margin: 10px 0 0;
+
+  color: #6f675e;
+
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.role-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.role-option {
+  min-height: 220px;
+
+  flex-direction: column;
+  align-items: flex-start;
+
+  padding: 28px;
+}
+.role-option:hover {
+  border-color: #0d6b63;
+  background: #eaf3f1;
+
+  transform: translateY(-2px);
+}
+
+.role-icon {
+  min-width: 48px;
+  height: 48px;
+
+  background: white;
+
+  border-radius: 14px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 23px;
+}
+
+.role-option-text {
+  flex: 1;
+}
+
+.role-option-text h2 {
+  margin: 0 0 5px;
+
+  font-size: 17px;
+  color: #202020;
+}
+
+.role-option-text p {
+  margin: 0;
+
+  color: #6f675e;
+
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.role-arrow {
+  color: #0d6b63;
+
+  font-size: 28px;
+  font-weight: 400;
+}
+
+.role-note {
+  margin: 22px 4px 0;
+
+  text-align: center;
+
+  color: #766f65;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+@media (max-width: 768px) {
+  .role-card {
+    width: min(600px, 94%);
+    padding: 30px 22px;
+  }
+
+  .role-options {
+    grid-template-columns: 1fr;
+  }
+
+  .role-option {
+    min-height: auto;
+    flex-direction: row;
+    align-items: center;
+  }
+}

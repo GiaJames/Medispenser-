@@ -1,0 +1,308 @@
+.welcome-page {
+  min-height: 100vh;
+  width: 100%;
+
+  background: #fffdf8;
+
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 140px 40px 60px;
+}
+
+
+/* =========================
+   TOP LEFT BRAND / LOGO
+   ========================= */
+
+.top-brand {
+  position: absolute;
+
+  top: 36px;
+  left: 48px;
+
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo-mark {
+  width: 52px;
+  height: 52px;
+
+  border-radius: 15px;
+  background: #0d6b63;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 24px;
+}
+
+.top-brand h1 {
+  margin: 0;
+
+  font-size: 25px;
+  line-height: 1.1;
+}
+
+.top-brand p {
+  margin: 4px 0 0;
+
+  color: #6f675e;
+
+  font-size: 13px;
+}
+
+
+/* =========================
+   CENTERED LOGIN AREA
+   ========================= */
+
+.login-column {
+  width: 100%;
+  max-width: 520px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+
+  margin: 0 auto;
+}
+
+.login-section {
+  width: 100%;
+
+  background: #ffffff;
+
+  padding: 40px;
+
+  border-radius: 20px;
+  border: 1px solid #ddd4c5;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+}
+
+.login-section h2 {
+  margin-top: 0;
+  margin-bottom: 8px;
+
+  font-size: 30px;
+}
+
+.login-description {
+  margin-top: 0;
+  margin-bottom: 24px;
+
+  color: #6f675e;
+
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+
+/* =========================
+   FORM
+   ========================= */
+
+label {
+  display: block;
+
+  margin-top: 14px;
+  margin-bottom: 6px;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+
+  color: #665f57;
+}
+
+input {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 14px;
+
+  border-radius: 12px;
+  border: 1px solid #cec5b5;
+
+  background: #f5f1e8;
+
+  font-size: 15px;
+
+  outline: none;
+}
+
+input:focus {
+  border-color: #0d6b63;
+
+  box-shadow: 0 0 0 3px rgba(13, 107, 99, 0.12);
+}
+
+
+/* =========================
+   LOGIN BUTTON
+   ========================= */
+
+.login-button {
+  width: 100%;
+
+  margin-top: 22px;
+
+  padding: 14px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: #0d6b63;
+  color: white;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.login-button:hover {
+  background: #09564f;
+}
+
+
+/* =========================
+   ERROR MESSAGE
+   ========================= */
+
+.login-error {
+  margin-top: 12px;
+  margin-bottom: 0;
+
+  color: #a33;
+
+  font-size: 13px;
+}
+
+
+/* =========================
+   CREATE ACCOUNT
+   ========================= */
+
+.signup-section {
+  width: 100%;
+
+  margin-top: 0;
+  padding-top: 20px;
+
+  border-top: 1px solid #ddd4c5;
+
+  text-align: center;
+}
+
+.signup-section p {
+  margin-top: 0;
+  margin-bottom: 12px;
+
+  color: #6f675e;
+}
+
+.create-account-button {
+  width: 100%;
+
+  padding: 13px;
+
+  background: white;
+  color: #0d6b63;
+
+  border: 2px solid #0d6b63;
+  border-radius: 12px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.create-account-button:hover {
+  background: #e7f2f0;
+}
+
+
+/* =========================
+   TABLET / IPAD
+   ========================= */
+
+@media (max-width: 768px) {
+  .welcome-page {
+    padding: 130px 24px 40px;
+  }
+
+  .top-brand {
+    top: 28px;
+    left: 24px;
+  }
+
+  .login-column {
+    max-width: 500px;
+  }
+
+  .login-section {
+    padding: 34px;
+  }
+}
+
+
+/* =========================
+   MOBILE / IPHONE
+   ========================= */
+
+@media (max-width: 500px) {
+  .welcome-page {
+    align-items: flex-start;
+
+    padding: 120px 16px 30px;
+  }
+
+  .top-brand {
+    top: 20px;
+    left: 18px;
+  }
+
+  .logo-mark {
+    width: 44px;
+    height: 44px;
+
+    font-size: 21px;
+  }
+
+  .top-brand h1 {
+    font-size: 21px;
+  }
+
+  .top-brand p {
+    font-size: 11px;
+  }
+
+  .login-column {
+    max-width: 100%;
+  }
+
+  .login-section {
+    padding: 26px 20px;
+
+    border-radius: 16px;
+  }
+
+  .login-section h2 {
+    font-size: 25px;
+  }
+
+  input {
+    padding: 13px;
+  }
+}

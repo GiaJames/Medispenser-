@@ -1,0 +1,653 @@
+* {
+  box-sizing: border-box;
+}
+
+.patient-home-page {
+  width: 100%;
+  min-height: 100vh;
+
+  background: #f6f2e9;
+
+  color: #1f1f1f;
+}
+
+
+/* =========================
+   NAVIGATION
+   ========================= */
+
+.patient-home-nav {
+  width: 100%;
+  min-height: 82px;
+
+  padding: 16px 5%;
+
+  background: #fffdf8;
+
+  border-bottom: 1px solid #ddd4c5;
+
+  display: flex;
+  align-items: center;
+
+  gap: 40px;
+}
+
+.patient-home-brand {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  margin-right: auto;
+}
+
+.patient-home-logo {
+  width: 46px;
+  height: 46px;
+
+  border-radius: 14px;
+
+  background: #0d6b63;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 21px;
+}
+
+.patient-home-brand h1 {
+  margin: 0;
+
+  font-size: 21px;
+}
+
+.patient-home-brand p {
+  margin: 2px 0 0;
+
+  color: #6f675e;
+
+  font-size: 11px;
+}
+
+.patient-home-links {
+  display: flex;
+
+  gap: 10px;
+}
+
+.home-nav-link {
+  padding: 10px 14px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: transparent;
+
+  color: #5f5951;
+
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.home-nav-link.active {
+  background: #e3f1ee;
+
+  color: #0d6b63;
+}
+
+.home-nav-link:hover {
+  background: #edf5f3;
+
+  color: #0d6b63;
+}
+
+.logout-button {
+  padding: 10px 16px;
+
+  border: 1px solid #cec5b5;
+  border-radius: 10px;
+
+  background: white;
+
+  color: #5f5951;
+
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+
+/* =========================
+   MAIN
+   ========================= */
+
+.patient-home-main {
+  width: min(1400px, 92%);
+
+  margin: 0 auto;
+
+  padding: 48px 0 70px;
+}
+
+
+/* =========================
+   HEADING
+   ========================= */
+
+.patient-dashboard-heading {
+  margin-bottom: 32px;
+}
+
+.patient-dashboard-label {
+  margin: 0 0 6px;
+
+  color: #0d6b63;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 1.2px;
+}
+
+.patient-dashboard-heading h2 {
+  margin: 0;
+
+  font-size: 34px;
+}
+
+.patient-dashboard-heading > div > p:last-child {
+  margin: 8px 0 0;
+
+  color: #6f675e;
+}
+
+
+/* =========================
+   SUMMARY CARDS
+   ========================= */
+
+.patient-summary-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 20px;
+
+  margin-bottom: 26px;
+}
+
+.patient-summary-card {
+  min-height: 180px;
+
+  padding: 24px;
+
+  background: #fffdf8;
+
+  border: 1px solid #ddd4c5;
+  border-radius: 18px;
+}
+
+.summary-kicker {
+  margin: 0 0 10px;
+
+  color: #6f675e;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 1px;
+}
+
+.patient-summary-card h3 {
+  margin: 0 0 8px;
+
+  color: #0d6b63;
+
+  font-size: 28px;
+}
+
+.patient-summary-card > strong {
+  display: block;
+
+  margin-bottom: 5px;
+
+  font-size: 17px;
+}
+
+.patient-summary-card > p:last-child {
+  color: #70685f;
+
+  font-size: 14px;
+}
+
+
+/* =========================
+   DASHBOARD GRID
+   ========================= */
+
+.patient-dashboard-grid {
+  display: grid;
+
+  grid-template-columns: 2fr 1fr;
+
+  gap: 24px;
+}
+
+.patient-panel {
+  padding: 24px;
+
+  background: #fffdf8;
+
+  border: 1px solid #ddd4c5;
+  border-radius: 18px;
+}
+
+.patient-panel-header {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 20px;
+
+  padding-bottom: 18px;
+
+  border-bottom: 1px solid #e6ded0;
+}
+
+.patient-panel-header h3 {
+  margin: 0;
+
+  font-size: 18px;
+}
+
+.patient-panel-header p {
+  margin: 4px 0 0;
+
+  color: #70685f;
+
+  font-size: 13px;
+}
+
+.patient-text-button {
+  border: none;
+
+  background: transparent;
+
+  color: #0d6b63;
+
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+
+/* =========================
+   MEDICATION LIST
+   ========================= */
+
+.medication-schedule-list {
+  display: flex;
+
+  flex-direction: column;
+}
+
+.medication-row {
+  position: relative;
+
+  display: grid;
+
+  grid-template-columns:
+    110px
+    minmax(160px, 1fr)
+    100px
+    auto;
+
+  align-items: center;
+
+  gap: 18px;
+
+  padding: 20px 6px;
+
+  border-bottom: 1px solid #eee8dc;
+}
+
+.medication-row:last-child {
+  border-bottom: none;
+}
+
+.medication-row.next-medication {
+  margin: 5px -8px;
+
+  padding: 20px 14px;
+
+  border-radius: 12px;
+
+  background: #edf6f4;
+}
+
+.medication-time {
+  color: #0d6b63;
+
+  font-weight: 800;
+}
+
+.medication-info strong {
+  font-size: 15px;
+}
+
+.medication-info p {
+  margin: 4px 0 0;
+
+  color: #70685f;
+
+  font-size: 13px;
+}
+
+.medication-remaining {
+  display: flex;
+  flex-direction: column;
+
+  text-align: right;
+}
+
+.medication-remaining strong {
+  color: #0d6b63;
+
+  font-size: 17px;
+}
+
+.medication-remaining span {
+  color: #867e74;
+
+  font-size: 10px;
+}
+
+.next-badge {
+  padding: 6px 10px;
+
+  border-radius: 20px;
+
+  background: white;
+
+  color: #0d6b63;
+
+  font-size: 11px;
+  font-weight: 800;
+}
+
+
+/* =========================
+   RIGHT SIDE
+   ========================= */
+
+.patient-side-column {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 24px;
+}
+
+
+/* REMINDERS */
+
+.reminder-details {
+  padding: 14px 0;
+}
+
+.setting-row {
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 9px 0;
+}
+
+.setting-row span {
+  color: #70685f;
+
+  font-size: 13px;
+}
+
+.setting-row strong {
+  color: #0d6b63;
+
+  font-size: 13px;
+}
+
+.voice-reminder-preview {
+  margin-top: 6px;
+
+  padding: 16px;
+
+  border-radius: 12px;
+
+  background: #edf6f4;
+
+  display: flex;
+
+  gap: 12px;
+}
+
+.voice-reminder-icon {
+  width: 42px;
+  height: 42px;
+
+  flex-shrink: 0;
+
+  border-radius: 12px;
+
+  background: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.voice-reminder-preview p {
+  margin: 5px 0 0;
+
+  color: #70685f;
+
+  font-size: 12px;
+
+  line-height: 1.5;
+}
+
+
+/* CAREGIVER */
+
+.caregiver-dashboard-info {
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  padding-top: 20px;
+}
+
+.caregiver-avatar {
+  width: 50px;
+  height: 50px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #0d6b63;
+
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.caregiver-dashboard-info p {
+  margin: 4px 0;
+
+  color: #70685f;
+
+  font-size: 13px;
+}
+
+.caregiver-dashboard-info span {
+  color: #867e74;
+
+  font-size: 12px;
+}
+
+.no-caregiver {
+  padding-top: 18px;
+
+  color: #70685f;
+
+  line-height: 1.5;
+}
+
+
+/* EMERGENCY CONTACT */
+
+.emergency-contact-info {
+  padding-top: 18px;
+}
+
+.emergency-contact-info p {
+  margin: 5px 0 0;
+
+  color: #70685f;
+}
+
+
+/* EMPTY STATE */
+
+.empty-dashboard-state {
+  padding: 50px 20px;
+
+  text-align: center;
+}
+
+.empty-dashboard-state p {
+  color: #70685f;
+}
+
+.empty-dashboard-state button {
+  margin-top: 10px;
+
+  padding: 11px 18px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #0d6b63;
+
+  color: white;
+
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+
+/* LOADING */
+
+.loading-dashboard {
+  width: min(1200px, 90%);
+
+  margin: 0 auto;
+
+  padding-top: 100px;
+
+  text-align: center;
+
+  color: #70685f;
+}
+
+
+/* =========================
+   TABLET
+   ========================= */
+
+@media (max-width: 1000px) {
+  .patient-home-links {
+    display: none;
+  }
+
+  .patient-summary-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .patient-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .patient-side-column {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+
+/* =========================
+   MOBILE
+   ========================= */
+
+@media (max-width: 650px) {
+  .patient-home-nav {
+    padding: 14px 18px;
+  }
+
+  .patient-home-brand p {
+    display: none;
+  }
+
+  .patient-home-main {
+    width: 92%;
+
+    padding-top: 30px;
+  }
+
+  .patient-dashboard-heading h2 {
+    font-size: 28px;
+  }
+
+  .patient-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .patient-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .patient-side-column {
+    grid-template-columns: 1fr;
+  }
+
+  .medication-row {
+    grid-template-columns: 1fr 1fr;
+
+    gap: 10px;
+  }
+
+  .medication-info {
+    grid-column: 1 / -1;
+  }
+
+  .medication-remaining {
+    text-align: left;
+  }
+
+  .next-badge {
+    justify-self: end;
+  }
+}

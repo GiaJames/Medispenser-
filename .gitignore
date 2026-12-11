@@ -1,0 +1,47 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+secrets.h
+
+# Backups and archives
+*.zip
+*.bak
+*.dump
+*.sql.gz
+
+# Logs
+*.log
+
+# Yarn
+.yarn/install-state.gz
+.yarn/unplugged/
+
+# ESP32 and PlatformIO
+.pio/
+.pioenvs/
+.piolibdeps/
+*.bin
+*.elf
+*.hex
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.idea/
+
+# Yarn generated files
+**/.yarn/install-state.gz
+**/.yarn/unplugged/
+**/.yarn/build-state.yml
