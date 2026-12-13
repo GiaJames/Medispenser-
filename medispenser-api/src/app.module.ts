@@ -12,9 +12,7 @@ import { CaregiversModule } from "./caregivers/caregivers.module";
       isGlobal: true,
     }),
 
-    MikroOrmModule.forRoot(
-      mikroOrmConfig,
-    ),
+    MikroOrmModule.forRoot(mikroOrmConfig),
 
     UsersModule,
     AuthModule,

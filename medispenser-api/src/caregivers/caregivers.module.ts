@@ -1,7 +1,7 @@
 import { Module } from "@nestjs/common";
 
 import { CaregiversController } from "./caregivers.controller";
-import { CaregiversService } from "./cargivers.service";
+import { CaregiversService } from "./caregivers.service";
 
 @Module({
   controllers: [

@@ -9,7 +9,7 @@ import {
 
 import { AuthGuard } from "@nestjs/passport";
 
-import { CaregiversService } from "./cargivers.service";
+import { CaregiversService } from "./caregivers.service";
 
 @Controller("caregiver")
 @UseGuards(AuthGuard("jwt"))
