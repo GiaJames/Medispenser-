@@ -166,6 +166,23 @@
       "name": "medication",
       "schema": "public",
       "columns": {
+        "cartridge_slot": {
+          "name": "cartridge_slot",
+          "type": "int",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "unique": false,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "collation": null,
+          "enumItems": [],
+          "mappedType": "integer"
+        },
         "count_remaining": {
           "name": "count_remaining",
           "type": "int",
