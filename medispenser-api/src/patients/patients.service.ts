@@ -158,9 +158,11 @@ export class PatientsService {
             medicationData.countRemaining,
           ),
 
-          cartridgeSlot: Number(
-            medicationData.cartridgeSlot
-          ),
+          cartridgeSlot:
+  medicationData.cartridgeSlot !== undefined &&
+  medicationData.cartridgeSlot !== null
+    ? Number(medicationData.cartridgeSlot)
+    : null,
 
           createdAt: new Date(),
         },

@@ -28,7 +28,7 @@ export class Medication {
   countRemaining!: number;
 
   @Property({ type: "number", nullable: true })
-  cartridgeSlot!: number;
+cartridgeSlot?: number | null;
 
   @Property({ type: "Date" })
   createdAt = new Date();
