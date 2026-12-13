@@ -169,24 +169,34 @@ function CaregiverDashboard() {
         </div>
 
         <nav className="caregiver-nav">
-
           <button className="active">
-            Dashboard
+          Dashboard
           </button>
 
-          <button>
-            Medications
+          <button
+          onClick={() =>
+               navigate("/caregiver/medications")
+          }
+          >
+          Medications
           </button>
 
-          <button>
-            Alerts
+          <button
+          onClick={() =>
+               navigate("/caregiver/alerts")
+          }
+          >
+          Alerts
           </button>
 
-          <button>
-            Settings
+          <button
+          onClick={() =>
+               navigate("/caregiver/settings")
+          }
+          >
+          Settings
           </button>
-
-        </nav>
+          </nav>
 
         <button
           className="caregiver-logout"

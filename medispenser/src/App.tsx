@@ -4,11 +4,14 @@ import Welcome from "./pages/Welcome";
 import RoleSelection from "./pages/RoleSelection";
 import PatientSetup from "./pages/patient/PatientSetup";
 import PatientHome from "./pages/patient/PatientDashboard";
-import CaregiverDashboard from "./pages/caregiver/CaregiverDashboard";
 import CaregiverSetup from "./pages/caregiver/CaregiverSetup";
 import PatientMedications from "./pages/patient/PatientMedications";
 import PatientReminders from "./pages/patient/PatientReminders";
 import PatientSettings from "./pages/patient/PatientSettings";
+import CaregiverDashboard from "./pages/caregiver/CaregiverDashboard";
+import CaregiverMedications from "./pages/caregiver/CaregiverMedications";
+import CaregiverAlerts from "./pages/caregiver/CaregiverAlerts";
+import CaregiverSettings from "./pages/caregiver/CaregiverSettings";
 function App() {
   return (
     <Routes>
@@ -32,7 +35,7 @@ function App() {
         path="/setup/caregiver"
         element={<CaregiverSetup />}
       />
-
+      
       <Route
         path="/patient/home"
         element={<PatientHome />}
