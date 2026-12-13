@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./PatientMedicaitons.css";
 import { API_URL } from "../../config";
+import PatientNav from "./PatientNav";
 
 type Medication = {
   id: number;
@@ -290,47 +291,7 @@ function PatientMedications() {
   return (
     <div className="medications-page">
 
-      <header className="medications-nav">
-        <div className="medications-brand">
-          <div className="medications-logo">
-            💊
-          </div>
-
-          <div>
-            <h1>MediSpenser</h1>
-            <p>Patient Portal</p>
-          </div>
-        </div>
-
-        <nav>
-          <button
-            onClick={() =>
-              navigate("/patient/home")
-            }
-          >
-            Dashboard
-          </button>
-
-          <button className="active">
-            Medications
-          </button>
-
-          <button>
-            Reminders
-          </button>
-
-          <button>
-            Settings
-          </button>
-        </nav>
-
-        <button
-          className="medications-logout"
-          onClick={logout}
-        >
-          Log Out
-        </button>
-      </header>
+      <PatientNav activePage="medications" />
 
 
       <main className="medications-main">

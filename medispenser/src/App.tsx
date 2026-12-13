@@ -4,7 +4,7 @@ import Welcome from "./pages/Welcome";
 import RoleSelection from "./pages/RoleSelection";
 
 import PatientSetup from "./pages/patient/PatientSetup";
-import PatientHome from "./pages/patient/PatientHome";
+import PatientHome from "./pages/patient/PatientDashboard";
 
 import CaregiverSetup from "./pages/caregiver/CaregiverSetup";
 import PatientMedications from "./pages/patient/PatientMedications";

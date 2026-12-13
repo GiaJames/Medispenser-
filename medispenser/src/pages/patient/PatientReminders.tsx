@@ -1,49 +1,13 @@
 import { useNavigate } from "react-router-dom";
 import "./PatientPages.css";
+import PatientNav from "./PatientNav";
 
 function PatientReminders() {
   const navigate = useNavigate();
 
   return (
     <div className="patient-page">
-      <header className="patient-page-nav">
-        <div className="patient-brand">
-          <div className="patient-logo">💊</div>
-
-          <div>
-            <h1>MediSpenser</h1>
-            <p>Patient Portal</p>
-          </div>
-        </div>
-
-        <nav className="patient-nav-links">
-          <button onClick={() => navigate("/patient/home")}>
-            Dashboard
-          </button>
-
-          <button onClick={() => navigate("/patient/medications")}>
-            Medications
-          </button>
-
-          <button className="active">
-            Reminders
-          </button>
-
-          <button onClick={() => navigate("/patient/settings")}>
-            Settings
-          </button>
-        </nav>
-
-        <button
-          className="logout-button"
-          onClick={() => {
-            localStorage.removeItem("token");
-            navigate("/");
-          }}
-        >
-          Log Out
-        </button>
-      </header>
+      <PatientNav activePage="reminders" />
 
       <main className="patient-page-main">
         <section className="page-heading">
