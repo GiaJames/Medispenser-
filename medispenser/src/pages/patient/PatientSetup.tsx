@@ -211,6 +211,7 @@ function PatientSetup() {
         dosageAmount: "",
         dosageUnit: "tablet",
         scheduledTime: "",
+        cartridgeSlot: "",
         countRemaining: "",
       },
     ]);

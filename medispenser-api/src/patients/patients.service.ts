@@ -35,6 +35,7 @@ export class PatientsService {
         dosageAmount: string | number;
         dosageUnit: string;
         scheduledTime: string;
+        cartridgeSlot: number;
         countRemaining: string | number;
       }[];
 
@@ -155,6 +156,10 @@ export class PatientsService {
 
           countRemaining: Number(
             medicationData.countRemaining,
+          ),
+
+          cartridgeSlot: Number(
+            medicationData.cartridgeSlot
           ),
 
           createdAt: new Date(),
@@ -293,6 +298,7 @@ async addMedication(
     dosageAmount: number;
     dosageUnit: string;
     scheduledTime: string;
+    cartridgeSlot: number;
     countRemaining: number;
   },
 ) {
@@ -311,6 +317,7 @@ async addMedication(
       dosageUnit: data.dosageUnit,
       scheduledTime: data.scheduledTime,
       countRemaining: Number(data.countRemaining),
+      cartridgeSlot: Number(data.cartridgeSlot),
       createdAt: new Date(),
     },
   );
