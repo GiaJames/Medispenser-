@@ -2,10 +2,9 @@ import { Routes, Route } from "react-router-dom";
 
 import Welcome from "./pages/Welcome";
 import RoleSelection from "./pages/RoleSelection";
-
 import PatientSetup from "./pages/patient/PatientSetup";
 import PatientHome from "./pages/patient/PatientDashboard";
-
+import CaregiverDashboard from "./pages/caregiver/CaregiverDashboard";
 import CaregiverSetup from "./pages/caregiver/CaregiverSetup";
 import PatientMedications from "./pages/patient/PatientMedications";
 import PatientReminders from "./pages/patient/PatientReminders";
@@ -23,6 +22,10 @@ function App() {
       <Route
         path="/setup/patient"
         element={<PatientSetup />}
+      />
+      <Route
+        path="/caregiver/dashboard"
+        element={<CaregiverDashboard />}
       />
 
       <Route

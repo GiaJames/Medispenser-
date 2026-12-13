@@ -1,0 +1,378 @@
+.caregiver-setup-page {
+  min-height: 100vh;
+  width: 100%;
+
+  background: #f6f2e9;
+
+  color: #1f1f1f;
+}
+
+.caregiver-setup-header {
+  padding: 20px 5%;
+
+  background: #fffdf8;
+
+  border-bottom: 1px solid #ddd4c5;
+}
+
+.caregiver-setup-brand {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+}
+
+.caregiver-setup-logo {
+  width: 46px;
+  height: 46px;
+
+  border-radius: 14px;
+
+  background: #0d6b63;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 21px;
+}
+
+.caregiver-setup-brand h1 {
+  margin: 0;
+
+  font-size: 21px;
+}
+
+.caregiver-setup-brand p {
+  margin: 2px 0 0;
+
+  color: #6f675e;
+
+  font-size: 11px;
+}
+
+.caregiver-setup-main {
+  width: min(850px, 92%);
+
+  margin: 0 auto;
+
+  padding: 50px 0 80px;
+}
+
+.caregiver-setup-card {
+  padding: 36px;
+
+  background: #fffdf8;
+
+  border: 1px solid #ddd4c5;
+  border-radius: 20px;
+}
+
+.setup-progress {
+  display: grid;
+
+  grid-template-columns:
+    repeat(4, 1fr);
+
+  gap: 12px;
+
+  margin-bottom: 40px;
+}
+
+.progress-step {
+  text-align: center;
+
+  color: #948c82;
+}
+
+.progress-step span {
+  width: 34px;
+  height: 34px;
+
+  margin: 0 auto 7px;
+
+  border-radius: 50%;
+
+  background: #e6dfd3;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: 800;
+}
+
+.progress-step p {
+  margin: 0;
+
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.progress-step.active {
+  color: #0d6b63;
+}
+
+.progress-step.active span {
+  background: #0d6b63;
+
+  color: white;
+}
+
+.setup-label {
+  margin: 0 0 7px;
+
+  color: #0d6b63;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 1.2px;
+}
+
+.setup-section h2 {
+  margin: 0;
+
+  font-size: 30px;
+}
+
+.setup-description {
+  margin-bottom: 28px;
+
+  color: #70685f;
+
+  line-height: 1.5;
+}
+
+.setup-grid {
+  display: grid;
+
+  grid-template-columns: 1fr 1fr;
+
+  gap: 20px;
+}
+
+.setup-grid .full-width {
+  grid-column: 1 / -1;
+}
+
+.setup-grid label {
+  display: block;
+
+  margin-bottom: 7px;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  color: #5e5750;
+}
+
+.setup-grid input,
+.setup-grid select {
+  width: 100%;
+
+  padding: 13px;
+
+  border: 1px solid #cec5b5;
+  border-radius: 10px;
+
+  background: #f6f2e9;
+
+  font-size: 14px;
+}
+
+.connection-note {
+  margin-top: 24px;
+
+  padding: 18px;
+
+  border-radius: 12px;
+
+  background: #eaf3f1;
+}
+
+.connection-note strong {
+  color: #0d6b63;
+}
+
+.connection-note p {
+  margin-bottom: 0;
+
+  color: #615b55;
+
+  font-size: 13px;
+
+  line-height: 1.5;
+}
+
+.notification-list {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 14px;
+}
+
+.notification-option {
+  padding: 18px;
+
+  border: 1px solid #ded6ca;
+  border-radius: 13px;
+
+  background: #f8f5ee;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 25px;
+
+  cursor: pointer;
+}
+
+.notification-option strong {
+  display: block;
+
+  margin-bottom: 5px;
+}
+
+.notification-option p {
+  margin: 0;
+
+  color: #70685f;
+
+  font-size: 12px;
+
+  line-height: 1.4;
+}
+
+.notification-option input {
+  width: 20px;
+  height: 20px;
+
+  accent-color: #0d6b63;
+}
+
+.review-card {
+  margin-bottom: 18px;
+
+  padding: 20px;
+
+  border: 1px solid #ddd4c5;
+  border-radius: 14px;
+
+  background: #f8f5ee;
+}
+
+.review-card div {
+  padding: 10px 0;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 20px;
+
+  border-bottom: 1px solid #e5ddd1;
+}
+
+.review-card div:last-child {
+  border-bottom: none;
+}
+
+.review-card span {
+  color: #756e65;
+
+  font-size: 12px;
+}
+
+.review-card strong {
+  text-align: right;
+}
+
+.review-card h3 {
+  margin-top: 0;
+}
+
+.review-card p {
+  display: flex;
+
+  justify-content: space-between;
+}
+
+.setup-actions {
+  margin-top: 35px;
+
+  display: flex;
+
+  justify-content: flex-end;
+
+  gap: 12px;
+}
+
+.setup-back-button,
+.setup-next-button {
+  padding: 12px 22px;
+
+  border-radius: 10px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.setup-back-button {
+  border: 1px solid #cec5b5;
+
+  background: white;
+
+  color: #5e5750;
+}
+
+.setup-next-button {
+  border: none;
+
+  background: #0d6b63;
+
+  color: white;
+}
+
+.caregiver-setup-error {
+  margin-bottom: 20px;
+
+  padding: 12px 14px;
+
+  border-radius: 10px;
+
+  background: #f8e6e6;
+
+  color: #9b3434;
+
+  font-size: 13px;
+}
+
+@media (max-width: 650px) {
+  .caregiver-setup-card {
+    padding: 25px 20px;
+  }
+
+  .setup-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .setup-grid .full-width {
+    grid-column: auto;
+  }
+
+  .setup-progress {
+    gap: 5px;
+  }
+
+  .progress-step p {
+    font-size: 9px;
+  }
+
+  .notification-option {
+    align-items: flex-start;
+  }
+}
