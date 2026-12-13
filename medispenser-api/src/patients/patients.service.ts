@@ -35,7 +35,7 @@ export class PatientsService {
         dosageAmount: string | number;
         dosageUnit: string;
         scheduledTime: string;
-        cartridgeSlot: number;
+        cartridgeSlot?: string | number | null;
         countRemaining: string | number;
       }[];
 
@@ -301,7 +301,7 @@ export class PatientsService {
       dosageAmount: number;
       dosageUnit: string;
       scheduledTime: string;
-      cartridgeSlot: number;
+      cartridgeSlot: string | number | null;
       countRemaining: number;
     },
   ) {

@@ -54,6 +54,19 @@ function App() {
         path="/patient/settings"
         element={<PatientSettings />}
       />
+      <Route
+        path="/caregiver/medications"
+        element={<PatientMedications />}
+      />
+      <Route
+        path="/caregiver/alerts"
+        element={<PatientReminders />}
+      />
+
+      <Route
+        path="/caregiver/settings"
+        element={<PatientSettings />}
+      />
       
     </Routes>
   );

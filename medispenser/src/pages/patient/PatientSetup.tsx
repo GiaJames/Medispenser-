@@ -9,6 +9,7 @@ type Medication = {
   dosageAmount: string;
   dosageUnit: string;
   scheduledTime: string;
+  cartridgeSlot?: string;
   countRemaining: string;
 };
 
@@ -44,8 +45,9 @@ function PatientSetup() {
       dosageAmount: "",
       dosageUnit: "tablet",
       scheduledTime: "",
+      cartridgeSlot: "",
       countRemaining: "",
-    },
+    }
   ]);
 
   // Reminders
