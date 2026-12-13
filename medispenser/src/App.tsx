@@ -56,16 +56,16 @@ function App() {
       />
       <Route
         path="/caregiver/medications"
-        element={<PatientMedications />}
+        element={<CaregiverMedications />}
       />
       <Route
         path="/caregiver/alerts"
-        element={<PatientReminders />}
+        element={< CaregiverAlerts />}
       />
 
       <Route
         path="/caregiver/settings"
-        element={<PatientSettings />}
+        element={<CaregiverSettings />}
       />
       
     </Routes>
