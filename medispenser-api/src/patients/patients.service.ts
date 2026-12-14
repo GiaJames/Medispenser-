@@ -160,7 +160,8 @@ export class PatientsService {
 
           cartridgeSlot:
   medicationData.cartridgeSlot !== undefined &&
-  medicationData.cartridgeSlot !== null
+  medicationData.cartridgeSlot !== null &&
+  medicationData.cartridgeSlot !== ""
     ? Number(medicationData.cartridgeSlot)
     : null,
 
