@@ -187,22 +187,22 @@ function PatientSetup() {
     }
   };
 
-  const updateMedication = (
-    id: number,
-    field: keyof Medication,
-    value: string
-  ) => {
-    setMedications((current) =>
-      current.map((medication) =>
-        medication.id === id
-          ? {
-              ...medication,
-              [field]: value,
-            }
-          : medication
-      )
-    );
-  };
+const updateMedication = (
+  id: number,
+  field: keyof Medication,
+  value: string
+) => {
+  setMedications((current) =>
+    current.map((medication) =>
+      medication.id === id
+        ? {
+            ...medication,
+            [field]: value,
+          }
+        : medication
+    )
+  );
+};
 
   const addMedication = () => {
     setMedications((current) => [
@@ -735,6 +735,40 @@ function PatientSetup() {
                               )
                             }
                           />
+                        </div>
+                        <div>
+                          <label>Cartridge Slot</label>
+
+                          <select
+                            value={medication.cartridgeSlot ?? ""}
+                            onChange={(e) =>
+                              updateMedication(
+                                medication.id,
+                                "cartridgeSlot",
+                                e.target.value
+                              )
+                            }
+                          >
+                            <option value="">
+                              Select cartridge
+                            </option>
+
+                            <option value="1">
+                              Cartridge 1
+                            </option>
+
+                            <option value="2">
+                              Cartridge 2
+                            </option>
+
+                            <option value="3">
+                              Cartridge 3
+                            </option>
+
+                            <option value="4">
+                              Cartridge 4
+                            </option>
+                          </select>
                         </div>
 
                         <div>
