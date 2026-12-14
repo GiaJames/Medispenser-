@@ -10,6 +10,7 @@ type Medication = {
   dosageAmount: number;
   dosageUnit: string;
   scheduledTime: string;
+  cartridgeSlot?: number | null;
   countRemaining: number;
 };
 
@@ -18,6 +19,7 @@ type MedicationForm = {
   dosageAmount: string;
   dosageUnit: string;
   scheduledTime: string;
+  cartridgeSlot: string;
   countRemaining: string;
 };
 
@@ -26,6 +28,7 @@ const emptyForm: MedicationForm = {
   dosageAmount: "",
   dosageUnit: "tablet",
   scheduledTime: "",
+  cartridgeSlot:"",
   countRemaining: "",
 };
 
@@ -126,6 +129,8 @@ function PatientMedications() {
         medication.dosageUnit,
       scheduledTime:
         medication.scheduledTime,
+      cartridgeSlot:
+        medication.cartridgeSlot?.toString() ?? "",
       countRemaining:
         medication.countRemaining.toString(),
     });
@@ -184,6 +189,11 @@ function PatientMedications() {
 
           scheduledTime:
             form.scheduledTime,
+
+          cartridgeSlot:
+            form.cartridgeSlot
+              ? Number(form.cartridgeSlot)
+              : null,
 
           countRemaining:
             Number(
@@ -481,6 +491,43 @@ function PatientMedications() {
 
               <div>
                 <label>
+                  Cartridge Slot
+                </label>
+
+                <select
+                  value={form.cartridgeSlot}
+                  onChange={(e) =>
+                    handleChange(
+                      "cartridgeSlot",
+                      e.target.value
+                    )
+                  }
+                >
+                  <option value="">
+                    Select cartridge
+                  </option>
+
+                  <option value="1">
+                    Cartridge 1
+                  </option>
+
+                  <option value="2">
+                    Cartridge 2
+                  </option>
+
+                  <option value="3">
+                    Cartridge 3
+                  </option>
+
+                  <option value="4">
+                    Cartridge 4
+                  </option>
+                </select>
+              </div>
+
+
+              <div>
+                <label>
                   Quantity Remaining
                 </label>
 
@@ -565,6 +612,13 @@ function PatientMedications() {
                         {
                           medication.dosageUnit
                         }
+                      </p>
+
+                      <p>
+                        Cartridge:{" "}
+                        {medication.cartridgeSlot
+                          ? `Slot ${medication.cartridgeSlot}`
+                          : "Not assigned"}
                       </p>
                     </div>
 

@@ -144,6 +144,46 @@ export class CaregiversService {
     };
   }
 
+  private async getConnectedPatientId(
+    caregiverId: number,
+  ) {
+    const caregiver =
+      await this.em.findOne(User, {
+        id: caregiverId,
+      });
+
+    if (!caregiver) {
+      throw new NotFoundException(
+        "Caregiver account not found.",
+      );
+    }
+
+    if (
+      caregiver.role !==
+      UserRole.CAREGIVER
+    ) {
+      throw new BadRequestException(
+        "This account is not a caregiver account.",
+      );
+    }
+
+    const connection =
+      await this.em.findOne(
+        CaregiverPatient,
+        {
+          caregiverId,
+        },
+      );
+
+    if (!connection) {
+      throw new NotFoundException(
+        "No patient is connected to this caregiver account.",
+      );
+    }
+
+    return connection.patientId;
+  }
+
   async getDashboard(
     caregiverId: number,
   ) {
@@ -239,6 +279,9 @@ export class CaregiversService {
             scheduledTime:
               medication.scheduledTime,
 
+            cartridgeSlot:
+              medication.cartridgeSlot,
+
             countRemaining:
               medication.countRemaining,
           }),
@@ -254,6 +297,232 @@ export class CaregiversService {
         refillAlerts:
           connection.refillAlerts,
       },
+    };
+  }
+
+  async getMedications(
+    caregiverId: number,
+  ) {
+    const patientId =
+      await this.getConnectedPatientId(
+        caregiverId,
+      );
+
+    return this.em.find(
+      Medication,
+      {
+        patientId,
+      },
+      {
+        orderBy: {
+          scheduledTime:
+            "ASC",
+        },
+      },
+    );
+  }
+
+  async addMedication(
+    caregiverId: number,
+    data: {
+      name: string;
+      dosageAmount: number;
+      dosageUnit: string;
+      scheduledTime: string;
+      countRemaining: number;
+      cartridgeSlot?: number | null;
+    },
+  ) {
+    const patientId =
+      await this.getConnectedPatientId(
+        caregiverId,
+      );
+
+    if (
+      !data.name ||
+      !data.scheduledTime
+    ) {
+      throw new BadRequestException(
+        "Medication name and scheduled time are required.",
+      );
+    }
+
+    const medication =
+      this.em.create(
+        Medication,
+        {
+          patientId,
+
+          name:
+            data.name,
+
+          dosageAmount:
+            Number(
+              data.dosageAmount,
+            ),
+
+          dosageUnit:
+            data.dosageUnit,
+
+          scheduledTime:
+            data.scheduledTime,
+
+          countRemaining:
+            Number(
+              data.countRemaining ?? 0,
+            ),
+
+          cartridgeSlot:
+            data.cartridgeSlot !==
+              undefined &&
+            data.cartridgeSlot !==
+              null
+              ? Number(
+                  data.cartridgeSlot,
+                )
+              : null,
+
+          createdAt:
+            new Date(),
+        },
+      );
+
+    await this.em.persist(
+      medication,
+    ).flush();
+
+    return medication;
+  }
+
+  async updateMedication(
+    caregiverId: number,
+    medicationId: number,
+    data: {
+      name?: string;
+      dosageAmount?: number;
+      dosageUnit?: string;
+      scheduledTime?: string;
+      countRemaining?: number;
+      cartridgeSlot?: number | null;
+    },
+  ) {
+    const patientId =
+      await this.getConnectedPatientId(
+        caregiverId,
+      );
+
+    const medication =
+      await this.em.findOne(
+        Medication,
+        {
+          id:
+            medicationId,
+
+          patientId,
+        },
+      );
+
+    if (!medication) {
+      throw new NotFoundException(
+        "Medication not found for the connected patient.",
+      );
+    }
+
+    if (
+      data.name !==
+      undefined
+    ) {
+      medication.name =
+        data.name;
+    }
+
+    if (
+      data.dosageAmount !==
+      undefined
+    ) {
+      medication.dosageAmount =
+        Number(
+          data.dosageAmount,
+        );
+    }
+
+    if (
+      data.dosageUnit !==
+      undefined
+    ) {
+      medication.dosageUnit =
+        data.dosageUnit;
+    }
+
+    if (
+      data.scheduledTime !==
+      undefined
+    ) {
+      medication.scheduledTime =
+        data.scheduledTime;
+    }
+
+    if (
+      data.countRemaining !==
+      undefined
+    ) {
+      medication.countRemaining =
+        Number(
+          data.countRemaining,
+        );
+    }
+
+    if (
+      data.cartridgeSlot !==
+      undefined
+    ) {
+      medication.cartridgeSlot =
+        data.cartridgeSlot !==
+        null
+          ? Number(
+              data.cartridgeSlot,
+            )
+          : null;
+    }
+
+    await this.em.flush();
+
+    return medication;
+  }
+
+  async deleteMedication(
+    caregiverId: number,
+    medicationId: number,
+  ) {
+    const patientId =
+      await this.getConnectedPatientId(
+        caregiverId,
+      );
+
+    const medication =
+      await this.em.findOne(
+        Medication,
+        {
+          id:
+            medicationId,
+
+          patientId,
+        },
+      );
+
+    if (!medication) {
+      throw new NotFoundException(
+        "Medication not found for the connected patient.",
+      );
+    }
+
+    await this.em.remove(
+      medication,
+    ).flush();
+
+    return {
+      message:
+        "Medication deleted successfully.",
     };
   }
 }
