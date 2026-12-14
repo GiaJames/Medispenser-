@@ -189,7 +189,8 @@
 }
 
 .edit-button,
-.delete-button {
+.delete-button,
+.dispense-button {
   flex: 1;
   padding: 10px;
   border-radius: 9px;
@@ -206,6 +207,12 @@
 .delete-button {
   border: 1px solid #d6aaaa;
   color: #a14949;
+}
+
+.dispense-button {
+  border: 1px solid #0d6b63;
+  background: #0d6b63;
+  color: white;
 }
 
 .medication-form {

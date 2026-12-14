@@ -264,6 +264,48 @@ function PatientMedications() {
     }
   };
 
+  const dispenseMedication = async (id: number) => {
+  setError("");
+
+  const token = getToken();
+  if (!token) {
+    navigate("/");
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      `${API_URL}/patient/medications/${id}/dispense`,
+      {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    if (response.status === 401) {
+      localStorage.removeItem("token");
+      navigate("/");
+      return;
+    }
+
+    const data = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      setError(
+        data.message || "Could not send dispense command."
+      );
+      return;
+    }
+
+    // Optional feedback — remove if you add a toast later
+    console.log("Dispense queued:", data);
+  } catch {
+    setError("Could not connect to the server.");
+  }
+};
+
   const formatTime = (time: string) => {
   if (!time) {
     return "No time set";
@@ -573,13 +615,20 @@ function PatientMedications() {
                     >
                       Delete
                     </button>
-
                   </div>
-
+                  <button
+                      className="dispense-button"
+                      onClick={() => dispenseMedication(
+                        medication.id
+                      )
+                    }
+                  >
+                    Dispense
+                    </button>
                 </div>
               )
-            )}
-
+            )
+            }
           </section>
         )}
 

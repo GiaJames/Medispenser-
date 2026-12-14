@@ -1,44 +1,69 @@
 #include <WiFi.h>
 #include <HTTPClient.h>
-#include <WiFiClientSecure.h>
 #include <ESP32Servo.h>
 
-const char* WIFI_SSID     = "Wokwi-GUEST";
-const char* WIFI_PASSWORD = "";
-const char* BASE_URL      = "https://medispenser-api.onrender.com";
-const char* DEVICE_SERIAL = "DISPENSER001";
+const char* SSID   = "Wokwi-GUEST";
+const char* PASS   = "";
+const char* BASE   = "http://host.wokwi.internal:8080";
+const char* SERIAL = "DISPENSER001";
 
 const int SERVO_PIN  = 18;
 const int BUTTON_PIN = 4;
 
-Servo dispenserServo;
-bool lastButtonState = HIGH;
+// Slot number -> servo angle. Adjust for your mechanism.
+const int SLOT_COUNT = 4;
+const int SLOT_ANGLES[4] = {0, 45, 90, 135};
+const int HOME_ANGLE = 0;
 
-void dispense() {
-  dispenserServo.write(90);
-  delay(500);
-  dispenserServo.write(0);
+Servo dispenserServo;
+bool lastButton = HIGH;
+
+int angleForSlot(int slot) {
+  if (slot < 1 || slot > SLOT_COUNT) return -1;
+  return SLOT_ANGLES[slot - 1];
 }
 
-void fetchCommandOnce() {
-  Serial.println("Fetching command from Render...");
-
-  WiFiClientSecure client;
-  client.setInsecure();
-  client.setTimeout(60);
-
-  HTTPClient http;
-  http.setTimeout(60000);
-  http.setFollowRedirects(HTTPC_STRICT_FOLLOW_REDIRECTS);
-
-  String url = String(BASE_URL) + "/device/" + DEVICE_SERIAL + "/commands";
-  if (!http.begin(client, url)) {
-    Serial.println("http.begin failed");
+void dispenseFromSlot(int slot) {
+  int angle = angleForSlot(slot);
+  if (angle < 0) {
+    Serial.printf("Invalid cartridgeSlot: %d\n", slot);
     return;
   }
+  Serial.printf("Dispensing from slot %d (angle %d)\n", slot, angle);
+  dispenserServo.write(angle);
+  delay(700);
+  dispenserServo.write(HOME_ANGLE);
+  delay(300);
+}
+
+int extractInt(const String& json, const char* key) {
+  String needle = String("\"") + key + "\":";
+  int p = json.indexOf(needle);
+  if (p < 0) return -1;
+  p += needle.length();
+  int end = p;
+  while (end < (int)json.length() && (isdigit(json[end]) || json[end] == '-')) end++;
+  return json.substring(p, end).toInt();
+}
+
+void reportEvent(int slot) {
+  HTTPClient ev;
+  ev.setTimeout(90000);
+  if (!ev.begin(String(BASE) + "/device/" + SERIAL + "/events")) return;
+  ev.addHeader("Content-Type", "application/json");
+  String body = String("{\"state\":\"dispensed\",\"cartridgeSlot\":") + slot + "}";
+  ev.POST(body);
+  ev.end();
+}
+
+void pollAndDispense() {
+  HTTPClient http;
+  http.setTimeout(90000);
+  String url = String(BASE) + "/device/" + SERIAL + "/commands";
+  if (!http.begin(url)) { Serial.println("begin failed"); return; }
 
   int code = http.GET();
-  Serial.printf("HTTP Status: %d\n", code);
+  Serial.printf("Poll HTTP %d\n", code);
 
   if (code == 200) {
     String resp = http.getString();
@@ -47,40 +72,35 @@ void fetchCommandOnce() {
     if (resp.indexOf("\"command\":null") >= 0) {
       Serial.println("No command queued.");
     } else if (resp.indexOf("\"action\":\"dispense\"") >= 0) {
-      Serial.println("Dispense command received — activating servo.");
-      dispense();
+      int slot = extractInt(resp, "cartridgeSlot");
+      dispenseFromSlot(slot);
+      reportEvent(slot);
     } else {
-      Serial.println("Unknown command type.");
+      Serial.println("Unknown command.");
     }
   } else {
-    Serial.print("Request failed: ");
     Serial.println(http.errorToString(code));
   }
-
   http.end();
 }
 
 void setup() {
   Serial.begin(115200);
-  WiFi.begin(WIFI_SSID, WIFI_PASSWORD, 6);
-  while (WiFi.status() != WL_CONNECTED) { delay(500); Serial.print("."); }
-  Serial.println("\nWiFi connected!");
+  WiFi.begin(SSID, PASS, 6);
+  while (WiFi.status() != WL_CONNECTED) delay(500);
+  Serial.println("\nWiFi up");
 
   dispenserServo.attach(SERVO_PIN);
-  dispenserServo.write(0);
-
+  dispenserServo.write(HOME_ANGLE);
   pinMode(BUTTON_PIN, INPUT_PULLUP);
-  Serial.println("Ready — press the button to fetch a command.");
+  Serial.println("Ready — press the button to poll for a dispense command.");
 }
 
 void loop() {
   bool state = digitalRead(BUTTON_PIN);
-
-  // Detect button press (HIGH -> LOW transition)
-  if (lastButtonState == HIGH && state == LOW) {
-    fetchCommandOnce();
-    delay(300);   // debounce
+  if (lastButton == HIGH && state == LOW) {
+    pollAndDispense();
+    delay(300);
   }
-
-  lastButtonState = state;
+  lastButton = state;
 }
