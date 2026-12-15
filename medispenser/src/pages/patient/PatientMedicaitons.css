@@ -180,7 +180,6 @@
 
 .out-stock {
   display: inline-block;
-  margin-top: 15px;
   padding: 6px 12px;
   border-radius: 20px;
   background: #b91c1c;
@@ -221,6 +220,12 @@
 }
 
 .dispense-button {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  justify-content: center;
+  margin-top: 20px;
+  padding-top: 18px;
   border: 1px solid #0d6b63;
   background: #0d6b63;
   color: white;
