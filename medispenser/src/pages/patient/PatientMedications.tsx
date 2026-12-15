@@ -103,10 +103,21 @@ function PatientMedications() {
     field: keyof MedicationForm,
     value: string
   ) => {
-    setForm((current) => ({
-      ...current,
-      [field]: value,
-    }));
+    setForm((current) => {
+      const next = {
+        ...current,
+        [field]: value,
+      };
+
+      if (
+        field === "countRemaining" &&
+        Number(value) <= 0
+      ) {
+        next.cartridgeSlot = "";
+      }
+
+      return next;
+    });
   };
 
   const addMedication = () => {
@@ -130,7 +141,9 @@ function PatientMedications() {
       scheduledTime:
         medication.scheduledTime,
       cartridgeSlot:
-        medication.cartridgeSlot?.toString() ?? "",
+        medication.countRemaining > 0
+          ? medication.cartridgeSlot?.toString() ?? ""
+          : "",
       countRemaining:
         medication.countRemaining.toString(),
     });
@@ -164,6 +177,24 @@ function PatientMedications() {
       ? `${API_URL}/patient/medications/${editingId}`
       : `${API_URL}/patient/medications`;
 
+    const countRemaining = Math.max(
+      0,
+      Number(form.countRemaining || 0)
+    );
+
+    const selectedSlot =
+      countRemaining > 0 &&
+      form.cartridgeSlot
+        ? Number(form.cartridgeSlot)
+        : null;
+
+    const cartridgeSlot =
+      selectedSlot !== null &&
+      selectedSlot >= 1 &&
+      selectedSlot <= 8
+        ? selectedSlot
+        : null;
+
     try {
       const response = await fetch(url, {
         method: editingId
@@ -190,15 +221,8 @@ function PatientMedications() {
           scheduledTime:
             form.scheduledTime,
 
-          cartridgeSlot:
-            form.cartridgeSlot
-              ? Number(form.cartridgeSlot)
-              : null,
-
-          countRemaining:
-            Number(
-              form.countRemaining || 0
-            ),
+          cartridgeSlot,
+          countRemaining,
         }),
       });
 
@@ -490,6 +514,9 @@ function PatientMedications() {
 
                 <select
                   value={form.cartridgeSlot}
+                  disabled={
+                    Number(form.countRemaining || 0) <= 0
+                  }
                   onChange={(e) =>
                     handleChange(
                       "cartridgeSlot",
@@ -515,6 +542,18 @@ function PatientMedications() {
 
                   <option value="4">
                     Cartridge 4
+                  </option>
+                  <option value="5">
+                    Cartridge 5
+                  </option>
+                  <option value="6">
+                    Cartridge 6
+                  </option>
+                  <option value="7">
+                    Cartridge 7
+                  </option>
+                  <option value="8">
+                    Cartridge 8
                   </option>
                 </select>
               </div>
@@ -632,8 +671,11 @@ function PatientMedications() {
                   </div>
 
 
-                  {medication.countRemaining <=
-                    5 && (
+                  {medication.countRemaining === 0 ? (
+                    <div className="out-stock">
+                      Out
+                    </div>
+                  ) : medication.countRemaining <= 5 && (
                     <div className="low-stock">
                       Running low
                     </div>

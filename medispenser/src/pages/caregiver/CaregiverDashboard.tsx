@@ -379,9 +379,19 @@ function CaregiverDashboard() {
                       </div>
 
 
-                      <span className="status-badge scheduled">
-                        Scheduled
-                      </span>
+                      {medication.countRemaining <= 0 ? (
+                        <span className="status-badge out-stock">
+                          Out
+                        </span>
+                      ) : medication.countRemaining <= 5 ? (
+                        <span className="status-badge running-low">
+                          Running low
+                        </span>
+                      ) : (
+                        <span className="status-badge scheduled">
+                          Scheduled
+                        </span>
+                      )}
 
                     </div>
 

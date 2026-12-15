@@ -178,6 +178,17 @@
   font-weight: 700;
 }
 
+.out-stock {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #b91c1c;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
 .card-actions {
   display: flex;
   gap: 10px;

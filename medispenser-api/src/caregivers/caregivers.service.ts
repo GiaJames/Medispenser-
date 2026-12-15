@@ -370,18 +370,21 @@ export class CaregiversService {
             data.scheduledTime,
 
           countRemaining:
-            Number(
-              data.countRemaining ?? 0,
+            Math.max(
+              0,
+              Number(
+                data.countRemaining ?? 0,
+              ),
             ),
 
           cartridgeSlot:
-            data.cartridgeSlot !==
-              undefined &&
-            data.cartridgeSlot !==
-              null
-              ? Number(
-                  data.cartridgeSlot,
-                )
+            Number(
+              data.countRemaining ?? 0,
+            ) > 0 &&
+            data.cartridgeSlot != null &&
+            Number(data.cartridgeSlot) >= 1 &&
+            Number(data.cartridgeSlot) <= 8
+              ? Number(data.cartridgeSlot)
               : null,
 
           createdAt:
@@ -472,24 +475,27 @@ export class CaregiversService {
       undefined
     ) {
       medication.countRemaining =
-        Number(
-          data.countRemaining,
+        Math.max(
+          0,
+          Number(
+            data.countRemaining,
+          ),
         );
     }
 
-    if (
-      data.cartridgeSlot !==
-      undefined
-    ) {
+    if (medication.countRemaining <= 0) {
+      medication.cartridgeSlot = null;
+    } else if (data.cartridgeSlot !== undefined) {
+      const cartridgeSlot = Number(data.cartridgeSlot);
       medication.cartridgeSlot =
-        data.cartridgeSlot !==
-        null
-          ? Number(
-              data.cartridgeSlot,
-            )
+        data.cartridgeSlot != null &&
+        cartridgeSlot >= 1 &&
+        cartridgeSlot <= 8
+          ? cartridgeSlot
           : null;
     }
 
+    this.em.persist(medication);
     await this.em.flush();
     if (data.scheduledTime !== undefined) {
       await this.dosesService.createScheduledDose(
