@@ -1,13 +1,17 @@
 import { Injectable } from '@nestjs/common';
 import { EntityManager } from '@mikro-orm/postgresql';
 import { Medication } from '../medications/medication.entity';
+import { DosesService } from '../doses/doses.service';
 
 @Injectable()
 export class DeviceService {
   private commands = new Map<string, any[]>();
   private statuses = new Map<string, any>();
 
-  constructor(private readonly em: EntityManager) {}
+  constructor(
+    private readonly em: EntityManager,
+    private readonly dosesService: DosesService,
+  ) {}
 
   queueCommand(serial: string, command: any) {
     const queue = this.commands.get(serial) || [];
@@ -56,12 +60,12 @@ async receiveEvent(serial: string, event: any) {
         medication.cartridgeSlot = null;
       }
 
-      await em.flush();
-      console.log(
-        `Medication ${medication.id} decremented by ${amount}; remaining=${medication.countRemaining}`,
-      );
+        await this.em.flush();
+        console.log(
+          `Medication ${medication.id} decremented by ${amount}; remaining=${medication.countRemaining}`,
+        );
+      }
     }
-  }
 
   return { success: true };
 }

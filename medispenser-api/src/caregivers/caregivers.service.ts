@@ -14,11 +14,13 @@ import {
 import { Medication } from "../medications/medication.entity";
 
 import { CaregiverPatient } from "./caregiver-patient.entity";
+import { DosesService } from "../doses/doses.service";
 
 @Injectable()
 export class CaregiversService {
   constructor(
     private readonly em: EntityManager,
+    private readonly dosesService: DosesService,
   ) {}
 
   async completeSetup(
@@ -390,6 +392,9 @@ export class CaregiversService {
     await this.em.persist(
       medication,
     ).flush();
+    await this.dosesService.createScheduledDose(
+      medication,
+    );
 
     return medication;
   }
@@ -486,6 +491,11 @@ export class CaregiversService {
     }
 
     await this.em.flush();
+    if (data.scheduledTime !== undefined) {
+      await this.dosesService.createScheduledDose(
+        medication,
+      );
+    }
 
     return medication;
   }

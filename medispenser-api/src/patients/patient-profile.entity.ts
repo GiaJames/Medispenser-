@@ -24,12 +24,6 @@ export class PatientProfile {
   @Property({ type: "string", nullable: true })
   caregiverRelationship?: string;
 
-  @Property({ type: "string", nullable: true })
-  emergencyName?: string;
-
-  @Property({ type: "string", nullable: true })
-  emergencyPhone?: string;
-
   @Property({ type: "string" })
   alertSound = "Chime";
 

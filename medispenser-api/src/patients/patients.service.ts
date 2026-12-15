@@ -9,11 +9,13 @@ import { EntityManager } from "@mikro-orm/postgresql";
 import { PatientProfile } from "./patient-profile.entity";
 import { Medication } from "../medications/medication.entity";
 import { User } from "../users/user.entity";
+import { DosesService } from "../doses/doses.service";
 
 @Injectable()
 export class PatientsService {
   constructor(
     private readonly em: EntityManager,
+    private readonly dosesService: DosesService,
   ) {}
 
   async completeSetup(
@@ -24,11 +26,6 @@ export class PatientsService {
         phone: string;
         relationship: string;
       } | null;
-
-      emergencyContact: {
-        name: string;
-        phone: string;
-      };
 
       medications: {
         name: string;
@@ -87,12 +84,6 @@ export class PatientsService {
           caregiverRelationship:
             data.caregiver?.relationship,
 
-          emergencyName:
-            data.emergencyContact?.name,
-
-          emergencyPhone:
-            data.emergencyContact?.phone,
-
           alertSound:
             data.reminders.alertSound,
 
@@ -119,12 +110,6 @@ export class PatientsService {
 
       profile.caregiverRelationship =
         data.caregiver?.relationship;
-
-      profile.emergencyName =
-        data.emergencyContact?.name;
-
-      profile.emergencyPhone =
-        data.emergencyContact?.phone;
 
       profile.alertSound =
         data.reminders.alertSound;
@@ -175,6 +160,14 @@ export class PatientsService {
     user.setupComplete = true;
 
     await this.em.flush();
+
+    const createdMedications = await this.em.find(
+      Medication,
+      { patientId: userId },
+    );
+    for (const medication of createdMedications) {
+      await this.dosesService.createScheduledDose(medication);
+    }
 
     return {
       message: "Patient setup completed.",
@@ -234,13 +227,6 @@ export class PatientsService {
                 profile.caregiverRelationship,
             }
           : null,
-
-      emergencyContact: {
-        name:
-          profile?.emergencyName ?? "",
-        phone:
-          profile?.emergencyPhone ?? "",
-      },
 
       medications: medications.map(
         (medication) => ({
@@ -334,6 +320,13 @@ export class PatientsService {
     );
 
     await this.em.persist(medication).flush();
+    await this.dosesService.createScheduledDose(medication);
+
+    if (data.scheduledTime !== undefined) {
+      await this.dosesService.createScheduledDose(
+        medication,
+      );
+    }
 
     return medication;
   }
@@ -389,6 +382,11 @@ export class PatientsService {
     }
 
     await this.em.flush();
+    if (data.scheduledTime !== undefined) {
+      await this.dosesService.createScheduledDose(
+        medication,
+      );
+    }
 
     return medication;
   }
