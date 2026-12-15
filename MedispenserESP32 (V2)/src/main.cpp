@@ -2,15 +2,14 @@
 #include <HTTPClient.h>
 #include <ESP32Servo.h>
 
-const char* SSID   = "Wokwi-GUEST";
-const char* PASS   = "";
-const char* BASE   = "http://host.wokwi.internal:8080";
-const char* SERIAL = "DISPENSER001";
+const char* SSID          = "Wokwi-GUEST";
+const char* PASS          = "";
+const char* BASE          = "http://host.wokwi.internal:8080";
+const char* DEVICE_SERIAL = "DISPENSER001";
 
 const int SERVO_PIN  = 18;
 const int BUTTON_PIN = 4;
 
-// Slot number -> servo angle. Adjust for your mechanism.
 const int SLOT_COUNT = 4;
 const int SLOT_ANGLES[4] = {0, 45, 90, 135};
 const int HOME_ANGLE = 0;
@@ -46,20 +45,30 @@ int extractInt(const String& json, const char* key) {
   return json.substring(p, end).toInt();
 }
 
-void reportEvent(int slot) {
+void reportEvent(int slot, int medicationId) {
   HTTPClient ev;
-  ev.setTimeout(90000);
-  if (!ev.begin(String(BASE) + "/device/" + SERIAL + "/events")) return;
+  ev.setTimeout(60000);
+  String url = String(BASE) + "/device/" + DEVICE_SERIAL + "/events";
+  Serial.println("Reporting to " + url);
+
+  if (!ev.begin(url)) { Serial.println("events begin failed"); return; }
   ev.addHeader("Content-Type", "application/json");
-  String body = String("{\"state\":\"dispensed\",\"cartridgeSlot\":") + slot + "}";
-  ev.POST(body);
+
+  String body = String("{\"state\":\"dispensed\",\"cartridgeSlot\":") + slot +
+                ",\"medicationId\":" + medicationId + "}";
+  Serial.println("Event body: " + body);
+
+  int code = ev.POST(body);
+  Serial.printf("Events HTTP %d\n", code);
+  if (code > 0) Serial.println("Events resp: " + ev.getString());
+  else Serial.println(ev.errorToString(code));
   ev.end();
 }
 
 void pollAndDispense() {
   HTTPClient http;
-  http.setTimeout(90000);
-  String url = String(BASE) + "/device/" + SERIAL + "/commands";
+  http.setTimeout(60000);
+  String url = String(BASE) + "/device/" + DEVICE_SERIAL + "/commands";
   if (!http.begin(url)) { Serial.println("begin failed"); return; }
 
   int code = http.GET();
@@ -72,9 +81,11 @@ void pollAndDispense() {
     if (resp.indexOf("\"command\":null") >= 0) {
       Serial.println("No command queued.");
     } else if (resp.indexOf("\"action\":\"dispense\"") >= 0) {
-      int slot = extractInt(resp, "cartridgeSlot");
+      int slot   = extractInt(resp, "cartridgeSlot");
+      int medId  = extractInt(resp, "medicationId");
+      Serial.printf("Parsed slot=%d medicationId=%d\n", slot, medId);
       dispenseFromSlot(slot);
-      reportEvent(slot);
+      reportEvent(slot, medId);
     } else {
       Serial.println("Unknown command.");
     }

@@ -170,11 +170,10 @@ function CaregiverMedications() {
     if (
       !form.name ||
       !form.dosageAmount ||
-      !form.scheduledTime ||
-      !form.cartridgeSlot
+      !form.scheduledTime
     ) {
       setError(
-        "Please enter the medication name, dosage, scheduled time, and cartridge slot.",
+        "Please enter the medication name, dosage, and scheduled time.",
       );
       return;
     }
@@ -200,30 +199,13 @@ function CaregiverMedications() {
           },
 
           body: JSON.stringify({
-            name:
-              form.name,
-
-            dosageAmount:
-              Number(
-                form.dosageAmount,
-              ),
-
-            dosageUnit:
-              form.dosageUnit,
-
-            scheduledTime:
-              form.scheduledTime,
-
+            name: form.name,
+            dosageAmount: Number(form.dosageAmount),
+            dosageUnit: form.dosageUnit,
+            scheduledTime: form.scheduledTime,
             cartridgeSlot:
-              Number(
-                form.cartridgeSlot,
-              ),
-
-            countRemaining:
-              Number(
-                form.countRemaining ||
-                  0,
-              ),
+            form.cartridgeSlot === "" ? null : Number(form.cartridgeSlot),
+            countRemaining: Number(form.countRemaining || 0),
           }),
         },
       );

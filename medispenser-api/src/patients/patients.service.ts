@@ -302,7 +302,7 @@ export class PatientsService {
       dosageAmount: number;
       dosageUnit: string;
       scheduledTime: string;
-      cartridgeSlot: string | number | null;
+      cartridgeSlot?: string | number | null;
       countRemaining: number;
     },
   ) {
@@ -311,6 +311,8 @@ export class PatientsService {
         "Medication name and scheduled time are required.",
       );
     }
+
+    const count = Number(data.countRemaining ?? 0);
 
     const medication = this.em.create(
       Medication,
@@ -321,7 +323,12 @@ export class PatientsService {
         dosageUnit: data.dosageUnit,
         scheduledTime: data.scheduledTime,
         countRemaining: Number(data.countRemaining),
-        cartridgeSlot: Number(data.cartridgeSlot),
+        cartridgeSlot:
+          count > 0 &&
+          data.cartridgeSlot !== undefined &&
+          data.cartridgeSlot !== null &&
+          data.cartridgeSlot !== ""
+            ? Number(data.cartridgeSlot): null,
         createdAt: new Date(),
       },
     );
@@ -340,6 +347,7 @@ export class PatientsService {
       dosageUnit?: string;
       scheduledTime?: string;
       countRemaining?: number;
+      cartridgeSlot?: string | number | null;
     },
   ) {
     const medication = await this.em.findOne(

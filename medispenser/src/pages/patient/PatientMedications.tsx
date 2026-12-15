@@ -671,14 +671,14 @@ function PatientMedications() {
                     </button>
                   </div>
                   <button
-                      className="dispense-button"
-                      onClick={() => dispenseMedication(
-                        medication.id
-                      )
-                    }
-                  >
-                    Dispense
-                    </button>
+                    className={`dispense-button ${
+                    medication.cartridgeSlot == null ? "dispense-button-disabled" : ""
+                    }`}
+                    disabled={medication.cartridgeSlot == null}
+                    onClick={() => dispenseMedication(medication.id)}
+                    >
+                    {medication.cartridgeSlot == null ? "Refill Medication" : "Dispense"}
+                  </button>
                 </div>
               )
             )
