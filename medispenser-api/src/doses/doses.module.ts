@@ -3,6 +3,7 @@ import { Module } from "@nestjs/common";
 import { DosesService } from "./doses.service";
 import {
   CaregiverDosesController,
+  DispenserDosesController,
   PatientDosesController,
 } from "./doses.controller";
 
@@ -10,6 +11,7 @@ import {
   controllers: [
     PatientDosesController,
     CaregiverDosesController,
+    DispenserDosesController,
   ],
   providers: [DosesService],
   exports: [DosesService],
