@@ -139,16 +139,20 @@ export class PatientsService {
           scheduledTime:
             medicationData.scheduledTime,
 
-          countRemaining: Number(
-            medicationData.countRemaining,
+          countRemaining: Math.max(
+            0,
+            Number(medicationData.countRemaining),
           ),
 
           cartridgeSlot:
-  medicationData.cartridgeSlot !== undefined &&
-  medicationData.cartridgeSlot !== null &&
-  medicationData.cartridgeSlot !== ""
-    ? Number(medicationData.cartridgeSlot)
-    : null,
+            Number(medicationData.countRemaining) > 0 &&
+            medicationData.cartridgeSlot !== undefined &&
+            medicationData.cartridgeSlot !== null &&
+            medicationData.cartridgeSlot !== "" &&
+            Number(medicationData.cartridgeSlot) >= 1 &&
+            Number(medicationData.cartridgeSlot) <= 8
+              ? Number(medicationData.cartridgeSlot)
+              : null,
 
           createdAt: new Date(),
         },
@@ -298,7 +302,10 @@ export class PatientsService {
       );
     }
 
-    const count = Number(data.countRemaining ?? 0);
+    const count = Math.max(
+      0,
+      Number(data.countRemaining ?? 0),
+    );
 
     const medication = this.em.create(
       Medication,
@@ -308,13 +315,16 @@ export class PatientsService {
         dosageAmount: Number(data.dosageAmount),
         dosageUnit: data.dosageUnit,
         scheduledTime: data.scheduledTime,
-        countRemaining: Number(data.countRemaining),
+        countRemaining: count,
         cartridgeSlot:
           count > 0 &&
           data.cartridgeSlot !== undefined &&
           data.cartridgeSlot !== null &&
-          data.cartridgeSlot !== ""
-            ? Number(data.cartridgeSlot): null,
+          data.cartridgeSlot !== "" &&
+          Number(data.cartridgeSlot) >= 1 &&
+          Number(data.cartridgeSlot) <= 8
+            ? Number(data.cartridgeSlot)
+            : null,
         createdAt: new Date(),
       },
     );
@@ -378,9 +388,26 @@ export class PatientsService {
 
     if (data.countRemaining !== undefined) {
       medication.countRemaining =
-        Number(data.countRemaining);
+        Math.max(
+          0,
+          Number(data.countRemaining),
+        );
     }
 
+    if (medication.countRemaining <= 0) {
+      medication.cartridgeSlot = null;
+    } else if (data.cartridgeSlot !== undefined) {
+      const cartridgeSlot = Number(data.cartridgeSlot);
+      medication.cartridgeSlot =
+        data.cartridgeSlot !== null &&
+        data.cartridgeSlot !== "" &&
+        cartridgeSlot >= 1 &&
+        cartridgeSlot <= 8
+          ? cartridgeSlot
+          : null;
+    }
+
+    this.em.persist(medication);
     await this.em.flush();
     if (data.scheduledTime !== undefined) {
       await this.dosesService.createScheduledDose(

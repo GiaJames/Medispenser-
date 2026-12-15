@@ -366,6 +366,15 @@
   font-size: 17px;
 }
 
+.medication-remaining strong.dashboard-out-stock {
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #b91c1c;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+}
+
 .medication-remaining span {
   color: #867e74;
 

@@ -435,15 +435,18 @@ function PatientHome() {
 
 
                       <div className="medication-remaining">
-                        <strong>
-                          {
-                            medication.countRemaining
-                          }
-                        </strong>
-
-                        <span>
-                          remaining
-                        </span>
+                        {medication.countRemaining <= 0 ? (
+                          <strong className="dashboard-out-stock">
+                            Out
+                          </strong>
+                        ) : (
+                          <>
+                            <strong>
+                              {medication.countRemaining}
+                            </strong>
+                            <span>remaining</span>
+                          </>
+                        )}
                       </div>
 
 

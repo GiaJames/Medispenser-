@@ -382,6 +382,16 @@
   color: #0d6b63;
 }
 
+.status-badge.running-low {
+  background: #f5e4d4;
+  color: #9a592d;
+}
+
+.status-badge.out-stock {
+  background: #b91c1c;
+  color: #ffffff;
+}
+
 .alerts-list {
   display: flex;
 
@@ -679,6 +689,29 @@
   color: #0d6b63;
 
   font-size: 17px;
+}
+
+.medication-count strong.out-stock,
+.caregiver-low-stock,
+.out-stock {
+  background: #b91c1c;
+  color: #ffffff;
+  border-radius: 20px;
+  font-weight: 800;
+}
+
+.medication-count strong.out-stock {
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.caregiver-low-stock {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 6px 10px;
+  background: #f5e4d4;
+  color: #9a592d;
+  font-size: 11px;
 }
 
 .caregiver-card-actions {

@@ -725,6 +725,18 @@ const updateMedication = (
                             <option value="4">
                               Cartridge 4
                             </option>
+                            <option value="5">
+                              Cartridge 5
+                            </option>
+                            <option value="6">
+                              Cartridge 6
+                            </option>
+                            <option value="7">
+                              Cartridge 7
+                            </option>
+                            <option value="8">
+                              Cartridge 8
+                            </option>
                           </select>
                         </div>
 
