@@ -1,13 +1,17 @@
 import { Injectable } from '@nestjs/common';
 import { EntityManager } from '@mikro-orm/postgresql';
 import { Medication } from '../medications/medication.entity';
+import { DosesService } from '../doses/doses.service';
 
 @Injectable()
 export class DeviceService {
   private commands = new Map<string, any[]>();
   private statuses = new Map<string, any>();
 
-  constructor(private readonly em: EntityManager) {}
+  constructor(
+    private readonly em: EntityManager,
+    private readonly dosesService: DosesService,
+  ) {}
 
   queueCommand(serial: string, command: any) {
     const queue = this.commands.get(serial) || [];
@@ -55,6 +59,10 @@ export class DeviceService {
         }
 
         await this.em.flush();
+        await this.dosesService.recordDispense(
+          medication.id,
+          new Date(),
+        );
         console.log(
           `Medication ${medication.id} decremented by ${amount}; remaining=${medication.countRemaining}`,
         );
