@@ -31,38 +31,40 @@ export class DeviceService {
     return { command };
   }
 
-  async receiveEvent(serial: string, event: any) {
-    console.log('Device:', serial);
-    console.log('Event:', event);
+async receiveEvent(serial: string, event: any) {
+  console.log('Device:', serial);
+  console.log('Event:', event);
 
-    this.statuses.set(serial, {
-      ...event,
-      last_seen: new Date(),
+  this.statuses.set(serial, {
+    ...event,
+    last_seen: new Date(),
+  });
+
+  if (event.state === 'dispensed' && typeof event.medicationId === 'number') {
+    // Fork a fresh EM so the entity is loaded and flushed in the same context
+    const em = this.em.fork();
+
+    const medication = await em.findOne(Medication, {
+      id: event.medicationId,
     });
 
-    if (event.state === 'dispensed' && typeof event.medicationId === 'number') {
-      const medication = await this.em.findOne(Medication, {
-        id: event.medicationId,
-      });
+    if (medication) {
+      const amount = Number(medication.dosageAmount) || 1;
+      medication.countRemaining = Math.max(0, medication.countRemaining - amount);
 
-      if (medication) {
-        const amount = Number(medication.dosageAmount) || 1;
-        medication.countRemaining = Math.max(0, medication.countRemaining - amount);
-
-        // Empty rule: free the slot when the medication runs out
-        if (medication.countRemaining <= 0) {
-          medication.cartridgeSlot = null;
-        }
-
-        await this.em.flush();
-        console.log(
-          `Medication ${medication.id} decremented by ${amount}; remaining=${medication.countRemaining}`,
-        );
+      if (medication.countRemaining <= 0) {
+        medication.cartridgeSlot = null;
       }
-    }
 
-    return { success: true };
+      await em.flush();
+      console.log(
+        `Medication ${medication.id} decremented by ${amount}; remaining=${medication.countRemaining}`,
+      );
+    }
   }
+
+  return { success: true };
+}
 
   getStatus(serial: string) {
     return this.statuses.get(serial) || {
