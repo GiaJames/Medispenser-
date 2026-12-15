@@ -14,7 +14,7 @@ import {
   NotificationType,
 } from "../notifications/notification.entity";
 
-export const GRACE_PERIOD_MS = 30 * 60 * 1000;
+export const GRACE_PERIOD_MS = 30*1000; //30*60* 1000; //30 seconds
 
 @Injectable()
 export class DosesService {
