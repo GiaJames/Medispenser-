@@ -42,6 +42,22 @@ export class CaregiversController {
     );
   }
 
+  @Post("patients/connect")
+  connectPatient(
+    @Req() req: any,
+    @Body()
+    body: {
+      patientEmail: string;
+      patientPassword: string;
+      relationship?: string;
+    },
+  ) {
+    return this.caregiversService.connectPatient(
+      req.user.userId,
+      body,
+    );
+  }
+
   @Get("medications")
   getMedications(
     @Req() req: any,

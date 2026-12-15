@@ -1,8 +1,66 @@
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./CaregiverDashboard.css";
+import { API_URL } from "../../config";
+
+type Notification = {
+  id: number;
+  type: "DOSE_TAKEN" | "DOSE_MISSED" | "REFILL";
+  title: string;
+  message: string;
+  read: boolean;
+  createdAt: string;
+};
 
 function CaregiverAlerts() {
   const navigate = useNavigate();
+  const [notifications, setNotifications] =
+    useState<Notification[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const loadNotifications = async () => {
+      const token = localStorage.getItem("token");
+      if (!token) {
+        navigate("/");
+        return;
+      }
+
+      try {
+        const response = await fetch(
+          `${API_URL}/caregiver/notifications`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          },
+        );
+        const data = await response.json();
+
+        if (!response.ok) {
+          setError(data.message || "Could not load alerts.");
+          return;
+        }
+
+        setNotifications(data);
+      } catch {
+        setError("Could not connect to the server.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    loadNotifications();
+  }, [navigate]);
+
+  const formatTime = (value: string) =>
+    new Date(value).toLocaleString("en-US", {
+      month: "short",
+      day: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+    });
 
   return (
     <div className="caregiver-dashboard">
@@ -65,61 +123,53 @@ function CaregiverAlerts() {
           </div>
 
 
-          <div className="caregiver-alert-list">
+          {error && (
+            <div className="caregiver-error">
+              {error}
+            </div>
+          )}
 
-          <div className="caregiver-alert-card dispensed">
-               <div className="caregiver-alert-symbol">
-               ✓
-               </div>
+          {loading ? (
+            <p>Loading alerts...</p>
+          ) : notifications.length === 0 ? (
+            <div className="alert-empty-state">
+              <h3>No medication alerts</h3>
+              <p>New dose notifications will appear here.</p>
+            </div>
+          ) : (
+            <div className="caregiver-alert-list">
+              {notifications.map((notification) => {
+                const className =
+                  notification.type === "DOSE_MISSED"
+                    ? "missed"
+                    : notification.type === "REFILL"
+                      ? "refill"
+                      : "dispensed";
+                const symbol =
+                  notification.type === "DOSE_MISSED"
+                    ? "!"
+                    : notification.type === "REFILL"
+                      ? "↓"
+                      : "✓";
 
-               <div className="caregiver-alert-content">
-               <h4>Medication Dispensed</h4>
-
-               <p>
-                    Metformin was successfully dispensed
-                    from Cartridge 1.
-               </p>
-
-               <span>Today at 8:02 AM</span>
-               </div>
-          </div>
-
-
-          <div className="caregiver-alert-card missed">
-               <div className="caregiver-alert-symbol">
-               !
-               </div>
-
-               <div className="caregiver-alert-content">
-               <h4>Missed Dose</h4>
-
-               <p>
-                    Vitamin D was not taken within the
-                    scheduled medication window.
-               </p>
-
-               <span>Today at 12:30 PM</span>
-               </div>
-          </div>
-
-
-          <div className="caregiver-alert-card refill">
-               <div className="caregiver-alert-symbol">
-               ↓
-               </div>
-
-               <div className="caregiver-alert-content">
-               <h4>Low Medication Supply</h4>
-
-               <p>
-                    Metformin has 5 doses remaining.
-               </p>
-
-               <span>Yesterday</span>
-               </div>
-          </div>
-
-          </div>
+                return (
+                  <div
+                    className={`caregiver-alert-card ${className}`}
+                    key={notification.id}
+                  >
+                    <div className="caregiver-alert-symbol">
+                      {symbol}
+                    </div>
+                    <div className="caregiver-alert-content">
+                      <h4>{notification.title}</h4>
+                      <p>{notification.message}</p>
+                      <span>{formatTime(notification.createdAt)}</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
 
           </section>
       </main>

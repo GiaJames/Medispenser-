@@ -1,9 +1,11 @@
 import {
+  Body,
   Controller,
   Get,
   Param,
   ParseIntPipe,
   Patch,
+  Post,
   Req,
   UseGuards,
 } from "@nestjs/common";
@@ -48,5 +50,25 @@ export class CaregiverDosesController {
   @Get("alerts/missed")
   getMissedAlerts(@Req() req: any) {
     return this.dosesService.getMissedDoseAlerts(req.user.userId);
+  }
+}
+
+@Controller("doses")
+export class DispenserDosesController {
+  constructor(private readonly dosesService: DosesService) {}
+
+  @Post("dispense-result")
+  recordDispenseResult(
+    @Body() body: { medicationId: number; success: boolean },
+  ) {
+    return this.dosesService.recordDispenseResult(
+      Number(body.medicationId),
+      body.success === true,
+    );
+  }
+
+  @Post("check-missed")
+  checkMissedDoses() {
+    return this.dosesService.checkForMissedDoses();
   }
 }

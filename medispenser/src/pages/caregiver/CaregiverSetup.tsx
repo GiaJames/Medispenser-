@@ -405,11 +405,11 @@ function CaregiverSetup() {
                 </strong>
 
                 <p>
-                  The caregiver will eventually be linked
-                  to this patient's account so medication
-                  schedules, dispense activity, and missed
-                  doses can appear on the caregiver
-                  dashboard.
+                  The caregiver is linked to this patient's
+                  account after the patient's email and
+                  password are verified. Medication schedules,
+                  dispense activity, and missed doses can then
+                  appear on the caregiver dashboard.
                 </p>
               </div>
             </div>

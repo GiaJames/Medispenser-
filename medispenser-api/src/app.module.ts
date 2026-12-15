@@ -7,6 +7,7 @@ import { AuthModule } from './auth/auth.module';
 import { PatientsModule } from "./patients/patients.module";
 import { CaregiversModule } from "./caregivers/caregivers.module";
 import { DosesModule } from "./doses/doses.module";
+import { NotificationsModule } from "./notifications/notifications.module";
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -20,6 +21,7 @@ import { DosesModule } from "./doses/doses.module";
     PatientsModule,
     CaregiversModule,
     DosesModule,
+    NotificationsModule,
   ],
 })
 export class AppModule {}

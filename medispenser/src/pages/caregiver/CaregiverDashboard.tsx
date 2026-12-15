@@ -63,51 +63,110 @@ function CaregiverDashboard() {
     setError,
   ] = useState("");
 
-  useEffect(() => {
-    const loadDashboard = async () => {
-      const token =
-        localStorage.getItem("token");
+  const [showConnectForm, setShowConnectForm] =
+    useState(false);
+  const [patientEmail, setPatientEmail] =
+    useState("");
+  const [patientPassword, setPatientPassword] =
+    useState("");
+  const [relationship, setRelationship] =
+    useState("");
+  const [connecting, setConnecting] =
+    useState(false);
 
-      if (!token) {
-        navigate("/");
+  const loadDashboard = async () => {
+    const token =
+      localStorage.getItem("token");
+
+    if (!token) {
+      navigate("/");
+      return;
+    }
+
+    try {
+      const response = await fetch(
+        `${API_URL}/caregiver/dashboard`,
+        {
+          headers: {
+            Authorization:
+              `Bearer ${token}`,
+          },
+        }
+      );
+
+      const data =
+        await response.json();
+
+      if (!response.ok) {
+        setError(
+          data.message ||
+            "Could not load caregiver dashboard."
+        );
         return;
       }
 
-      try {
-        const response = await fetch(
-          `${API_URL}/caregiver/dashboard`,
-          {
-            headers: {
-              Authorization:
-                `Bearer ${token}`,
-            },
-          }
-        );
+      setDashboard(data);
+    } catch {
+      setError(
+        "Could not connect to the server."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
 
-        const data =
-          await response.json();
-
-        if (!response.ok) {
-          setError(
-            data.message ||
-              "Could not load caregiver dashboard."
-          );
-
-          return;
-        }
-
-        setDashboard(data);
-      } catch {
-        setError(
-          "Could not connect to the server."
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
-
+  useEffect(() => {
     loadDashboard();
   }, [navigate]);
+
+  const connectPatient = async () => {
+    setError("");
+    setConnecting(true);
+
+    const token = localStorage.getItem("token");
+    if (!token) {
+      navigate("/");
+      return;
+    }
+
+    try {
+      const response = await fetch(
+        `${API_URL}/caregiver/patients/connect`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            patientEmail,
+            patientPassword,
+            relationship,
+          }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        setError(
+          data.message ||
+            "Could not connect the patient."
+        );
+        return;
+      }
+
+      setShowConnectForm(false);
+      setPatientEmail("");
+      setPatientPassword("");
+      setRelationship("");
+      await loadDashboard();
+    } catch {
+      setError("Could not connect to the server.");
+    } finally {
+      setConnecting(false);
+    }
+  };
 
   const logout = () => {
     localStorage.removeItem("token");
@@ -242,11 +301,95 @@ function CaregiverDashboard() {
 
           </div>
 
-          <button className="primary-caregiver-button">
+          <button
+            className="primary-caregiver-button"
+            onClick={() =>
+              setShowConnectForm(true)
+            }
+          >
             + Connect Patient
           </button>
 
         </section>
+
+        {showConnectForm && (
+          <section className="caregiver-settings-section connect-patient-section">
+            <h3>Connect a Patient</h3>
+            <p>
+              Enter the patient's account email and password
+              to verify and connect their account.
+            </p>
+
+            <div className="caregiver-settings-grid">
+              <div>
+                <label>Patient Email</label>
+                <input
+                  type="email"
+                  value={patientEmail}
+                  placeholder="patient@example.com"
+                  onChange={(event) =>
+                    setPatientEmail(event.target.value)
+                  }
+                />
+              </div>
+
+              <div>
+                <label>Patient Password</label>
+                <input
+                  type="password"
+                  value={patientPassword}
+                  placeholder="Enter patient password"
+                  onChange={(event) =>
+                    setPatientPassword(event.target.value)
+                  }
+                />
+              </div>
+
+              <div className="full-width">
+                <label>Relationship</label>
+                <select
+                  value={relationship}
+                  onChange={(event) =>
+                    setRelationship(event.target.value)
+                  }
+                >
+                  <option value="">Select relationship</option>
+                  <option value="Parent">Parent</option>
+                  <option value="Child">Child</option>
+                  <option value="Spouse">Spouse</option>
+                  <option value="Sibling">Sibling</option>
+                  <option value="Friend">Friend</option>
+                  <option value="Professional Caregiver">
+                    Professional Caregiver
+                  </option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="caregiver-card-actions">
+              <button
+                type="button"
+                className="caregiver-delete-button"
+                onClick={() =>
+                  setShowConnectForm(false)
+                }
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                className="caregiver-edit-button"
+                disabled={connecting}
+                onClick={connectPatient}
+              >
+                {connecting
+                  ? "Connecting..."
+                  : "Connect Patient"}
+              </button>
+            </div>
+          </section>
+        )}
 
 
         <section className="patient-overview-card">

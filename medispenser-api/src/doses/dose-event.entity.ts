@@ -27,6 +27,12 @@ export class DoseEvent {
   @Property({ type: "Date", nullable: true })
   dispensedAt?: Date | null;
 
+  @Property({ type: "boolean" })
+  successNotificationSent = false;
+
+  @Property({ type: "boolean" })
+  missedNotificationSent = false;
+
   @Property({ type: "Date" })
   createdAt = new Date();
 }

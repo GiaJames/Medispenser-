@@ -9,12 +9,46 @@ import { User, UserRole } from "../users/user.entity";
 import { Medication } from "../medications/medication.entity";
 import { CaregiverPatient } from "../caregivers/caregiver-patient.entity";
 import { DoseEvent } from "./dose-event.entity";
+import {
+  Notification,
+  NotificationType,
+} from "../notifications/notification.entity";
 
-export const GRACE_PERIOD_MS = 30 * 60 * 1000;
+export const GRACE_PERIOD_MS = 30*1000; //30*60* 1000; //30 seconds
 
 @Injectable()
 export class DosesService {
   constructor(private readonly em: EntityManager) {}
+
+  private formatScheduledTime(dose: DoseEvent) {
+    return dose.scheduledAt.toLocaleTimeString("en-US", {
+      hour: "numeric",
+      minute: "2-digit",
+    });
+  }
+
+  private async createNotification(data: {
+    userId: number;
+    patientId: number;
+    doseEventId: number;
+    type: NotificationType;
+    title: string;
+    message: string;
+  }) {
+    const notification = this.em.create(
+      Notification,
+      {
+        ...data,
+        read: false,
+        createdAt: new Date(),
+      },
+    );
+    await this.em.persist(notification).flush();
+  }
+
+  private async getConnectedCaregiver(patientId: number) {
+    return this.em.findOne(CaregiverPatient, { patientId });
+  }
 
   isMissed(dose: DoseEvent, now = new Date()) {
     return (
@@ -105,6 +139,8 @@ export class DosesService {
       taken: false,
       takenAt: null,
       dispensedAt: null,
+      successNotificationSent: false,
+      missedNotificationSent: false,
       createdAt: new Date(),
     });
 
@@ -241,6 +277,153 @@ export class DosesService {
     dose.dispensedAt = dispensedAt;
     await this.em.flush();
     return dose;
+  }
+
+  async recordDispenseResult(
+    medicationId: number,
+    success: boolean,
+  ) {
+    const medication = await this.em.findOne(Medication, {
+      id: medicationId,
+    });
+    if (!medication) {
+      throw new NotFoundException("Medication not found.");
+    }
+
+    const now = new Date();
+    let dose = await this.em.findOne(
+      DoseEvent,
+      {
+        medicationId,
+        scheduledAt: { $lte: now },
+      },
+      { orderBy: { scheduledAt: "DESC" } },
+    );
+
+    if (!dose) {
+      dose = await this.createScheduledDose(medication);
+    }
+
+    dose.dispensedAt = now;
+
+    if (success) {
+      dose.taken = true;
+      dose.takenAt = now;
+
+      if (!dose.successNotificationSent) {
+        const time = this.formatScheduledTime(dose);
+        const amount = Number(medication.dosageAmount) || 1;
+        medication.countRemaining = Math.max(
+          0,
+          medication.countRemaining - amount,
+        );
+        if (medication.countRemaining <= 0) {
+          medication.cartridgeSlot = null;
+        }
+
+        await this.createNotification({
+          userId: medication.patientId,
+          patientId: medication.patientId,
+          doseEventId: dose.id,
+          type: NotificationType.DOSE_TAKEN,
+          title: "Medication Taken",
+          message: `${medication.name} was taken successfully at ${time}.`,
+        });
+
+        const connection =
+          await this.getConnectedCaregiver(medication.patientId);
+        if (connection?.dispenseAlerts) {
+          await this.createNotification({
+            userId: connection.caregiverId,
+            patientId: medication.patientId,
+            doseEventId: dose.id,
+            type: NotificationType.DOSE_TAKEN,
+            title: "Medication Taken",
+            message: `Your patient successfully took ${medication.name} at ${time}.`,
+          });
+        }
+
+        dose.successNotificationSent = true;
+      }
+    } else if (this.isMissed(dose, now)) {
+      await this.createMissedNotifications(dose, medication);
+    }
+
+    await this.em.flush();
+    return {
+      id: dose.id,
+      medicationId: dose.medicationId,
+      patientId: dose.patientId,
+      scheduledAt: dose.scheduledAt,
+      taken: dose.taken,
+      takenAt: dose.takenAt,
+      dispensedAt: dose.dispensedAt,
+      status: this.getDoseStatus(dose, now),
+    };
+  }
+
+  private async createMissedNotifications(
+    dose: DoseEvent,
+    medication: Medication,
+  ) {
+    if (dose.missedNotificationSent) return;
+
+    const time = this.formatScheduledTime(dose);
+
+    await this.createNotification({
+      userId: medication.patientId,
+      patientId: medication.patientId,
+      doseEventId: dose.id,
+      type: NotificationType.DOSE_MISSED,
+      title: "Missed Dose",
+      message: `You missed your ${medication.name} medication scheduled for ${time}.`,
+    });
+
+    const connection =
+      await this.getConnectedCaregiver(medication.patientId);
+    if (connection?.missedDoseAlerts) {
+      await this.createNotification({
+        userId: connection.caregiverId,
+        patientId: medication.patientId,
+        doseEventId: dose.id,
+        type: NotificationType.DOSE_MISSED,
+        title: "Missed Dose",
+        message: `Your patient missed their ${medication.name} medication scheduled for ${time}.`,
+      });
+    }
+
+    dose.missedNotificationSent = true;
+  }
+
+  async checkForMissedDoses() {
+    const now = new Date();
+    const doses = await this.em.find(
+      DoseEvent,
+      {
+        taken: false,
+        missedNotificationSent: false,
+      },
+    );
+
+    let notificationsCreated = 0;
+
+    for (const dose of doses) {
+      if (!this.isMissed(dose, now)) continue;
+
+      const medication = await this.em.findOne(Medication, {
+        id: dose.medicationId,
+      });
+      if (!medication) continue;
+
+      await this.createMissedNotifications(dose, medication);
+      notificationsCreated++;
+    }
+
+    await this.em.flush();
+    return {
+      checkedAt: now,
+      notificationsCreated,
+    };
   }
 
   async getCaregiverDoses(caregiverId: number) {
