@@ -108,28 +108,32 @@
 /* PROGRESS */
 
 .setup-progress {
-  display: grid;
-
-  grid-template-columns: repeat(5, 1fr);
-
-  max-width: 900px;
-
+  display: flex;
+  width: min(900px, 100%);
   margin: 0 auto 32px;
 }
 
 .progress-step {
   position: relative;
-
+  flex: 1 1 20%;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-
   gap: 8px;
 
   color: #8b8378;
 
-  font-size: 12px;
+  font-size: clamp(9px, 1.2vw, 12px);
   font-weight: 700;
+  text-align: center;
+}
+
+.progress-step span {
+  max-width: 100%;
+  padding: 0 2px;
+  overflow-wrap: normal;
+  white-space: nowrap;
 }
 
 .progress-step::before {
@@ -137,7 +141,7 @@
 
   position: absolute;
 
-  top: 17px;
+  top: clamp(14px, 1.75vw, 17px);
   left: 0;
 
   width: 100%;
@@ -159,8 +163,9 @@
 }
 
 .progress-number {
-  width: 36px;
-  height: 36px;
+  width: clamp(28px, 3.5vw, 36px);
+  height: clamp(28px, 3.5vw, 36px);
+  flex: 0 0 clamp(28px, 3.5vw, 36px);
 
   border-radius: 50%;
 
@@ -660,8 +665,12 @@ select:focus {
 /* TABLET */
 
 @media (max-width: 850px) {
-  .setup-progress span {
-    display: none;
+  .setup-progress {
+    width: 100%;
+  }
+
+  .progress-step {
+    gap: 6px;
   }
 
   .form-grid,

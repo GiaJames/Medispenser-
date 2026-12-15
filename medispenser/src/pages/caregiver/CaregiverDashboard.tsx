@@ -605,41 +605,6 @@ function CaregiverDashboard() {
         </div>
 
 
-        <section className="caregiver-panel demo-panel">
-
-          <div>
-
-            <p className="caregiver-label">
-              DISPENSER DEMO
-            </p>
-
-            <h3>
-              Simulate Medication Activity
-            </h3>
-
-            <p>
-              These buttons will eventually
-              be triggered by the physical
-               device.
-            </p>
-
-          </div>
-
-
-          <div className="demo-buttons">
-
-            <button className="dispense-button">
-              💊 Simulate Dispense
-            </button>
-
-            <button className="missed-button">
-              ⚠ Simulate Missed Dose
-            </button>
-
-          </div>
-
-        </section>
-
       </main>
 
     </div>
