@@ -214,7 +214,13 @@
   background: #0d6b63;
   color: white;
 }
-
+.dispense-button-disabled,
+.dispense-button:disabled {
+  background: #d5d0c6;
+  border-color: #b8b2a6;
+  color: #7a7369;
+  cursor: not-allowed;
+}
 .medication-form {
   margin-bottom: 28px;
   padding: 26px;
