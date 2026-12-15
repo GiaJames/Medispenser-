@@ -34,9 +34,6 @@ function PatientSetup() {
   const [caregiverPhone, setCaregiverPhone] = useState("");
   const [relationship, setRelationship] = useState("Parent");
 
-  const [emergencyName, setEmergencyName] = useState("");
-  const [emergencyPhone, setEmergencyPhone] = useState("");
-
   // Medications
   const [medications, setMedications] = useState<Medication[]>([
     {
@@ -261,11 +258,6 @@ const updateMedication = (
               }
             : null,
 
-          emergencyContact: {
-            name: emergencyName,
-            phone: emergencyPhone,
-          },
-
           medications,
 
           reminders: {
@@ -303,7 +295,7 @@ const updateMedication = (
         <div className="onboarding-logo">💊</div>
 
         <div>
-          <h1>MediSpenser</h1>
+          <h1>MeDispenser</h1>
           <p>Patient Setup</p>
         </div>
       </header>
@@ -324,13 +316,13 @@ const updateMedication = (
 
           <p>
             {step === 1 &&
-              "First, tell us how you'll sign in to MediSpenser."}
+              "First, tell us how you'll sign in to MeDispenser."}
 
             {step === 2 &&
               "Let us know who can help support your medication routine."}
 
             {step === 3 &&
-              "Enter the medications you want MediSpenser to track."}
+              "Enter the medications you want MeDispenser to track."}
 
             {step === 4 &&
               "Choose how you want medication reminders delivered."}
@@ -552,41 +544,6 @@ const updateMedication = (
                 </div>
               )}
 
-              <div className="subsection">
-                <h4>Emergency Contact</h4>
-
-                <div className="form-grid">
-                  <div>
-                    <label>Name</label>
-
-                    <input
-                      type="text"
-                      placeholder="Full name"
-                      value={emergencyName}
-                      onChange={(e) =>
-                        setEmergencyName(
-                          e.target.value
-                        )
-                      }
-                    />
-                  </div>
-
-                  <div>
-                    <label>Phone</label>
-
-                    <input
-                      type="tel"
-                      placeholder="555-0000"
-                      value={emergencyPhone}
-                      onChange={(e) =>
-                        setEmergencyPhone(
-                          e.target.value
-                        )
-                      }
-                    />
-                  </div>
-                </div>
-              </div>
             </div>
           )}
 
@@ -602,7 +559,7 @@ const updateMedication = (
 
                   <p>
                     Add the medications you want
-                    MediSpenser to track.
+                    MeDispenser to track.
                   </p>
                 </div>
 

@@ -54,7 +54,7 @@ function Welcome() {
         <div className="logo-mark">💊</div>
 
         <div>
-          <h1>MediSpenser</h1>
+          <h1></h1>
           <p>Medication reminders, made more familiar.</p>
         </div>
       </div>
@@ -91,7 +91,7 @@ function Welcome() {
         </div>
 
         <div className="signup-section">
-          <p>New to MediSpenser?</p>
+          <p>New to ?</p>
 
           <button
             className="create-account-button"

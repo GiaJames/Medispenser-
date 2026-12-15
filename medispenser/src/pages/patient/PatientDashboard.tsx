@@ -26,11 +26,6 @@ type PatientSetupData = {
     relationship: string;
   } | null;
 
-  emergencyContact: {
-    name: string;
-    phone: string;
-  };
-
   medications: Medication[];
 
   reminders: {
@@ -187,16 +182,21 @@ function PatientHome() {
           ========================= */}
 
       <header className="patient-home-nav">
-        <div className="patient-home-brand">
+        <button
+          type="button"
+          className="patient-home-brand"
+          aria-label="Go to patient dashboard"
+          onClick={() => navigate("/patient/home")}
+        >
           <div className="patient-home-logo">
             💊
           </div>
 
           <div>
-            <h1>MediSpenser</h1>
+            <h1>MeDispenser</h1>
             <p>Patient Portal</p>
           </div>
-        </div>
+        </button>
 
         <nav className="patient-home-links">
           <button className="home-nav-link active">
@@ -636,60 +636,13 @@ function PatientHome() {
                 <div className="no-caregiver">
                   <p>
                     You're currently using
-                    MediSpenser independently.
+                    MeDispenser independently.
                   </p>
                 </div>
 
               )}
 
             </div>
-
-
-            {/* EMERGENCY CONTACT */}
-
-            <div className="patient-panel">
-
-              <div className="patient-panel-header">
-                <div>
-                  <h3>
-                    Emergency Contact
-                  </h3>
-
-                  <p>
-                    Contact information
-                  </p>
-                </div>
-              </div>
-
-
-              <div className="emergency-contact-info">
-
-                <strong>
-                  {
-                    setupData.emergencyContact
-                      .name ||
-                    "No emergency contact"
-                  }
-                </strong>
-
-                {
-                  setupData.emergencyContact
-                    .phone && (
-
-                  <p>
-                    {
-                      setupData
-                        .emergencyContact
-                        .phone
-                    }
-                  </p>
-
-                )}
-
-              </div>
-
-            </div>
-
           </div>
 
         </section>

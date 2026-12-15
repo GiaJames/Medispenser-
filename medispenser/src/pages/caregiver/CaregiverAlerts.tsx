@@ -7,14 +7,19 @@ function CaregiverAlerts() {
   return (
     <div className="caregiver-dashboard">
       <header className="caregiver-header">
-        <div className="caregiver-brand">
+        <button
+          type="button"
+          className="caregiver-brand"
+          aria-label="Go to caregiver dashboard"
+          onClick={() => navigate("/caregiver/dashboard")}
+        >
           <div className="caregiver-logo">💊</div>
 
           <div>
-            <h1>MediSpenser</h1>
+            <h1>MeDispenser</h1>
             <p>Caregiver Portal</p>
           </div>
-        </div>
+        </button>
 
         <nav className="caregiver-nav">
           <button

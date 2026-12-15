@@ -1,10 +1,7 @@
-import { useNavigate } from "react-router-dom";
 import "./PatientPages.css";
 import PatientNav from "./PatientNav";
 
 function PatientSettings() {
-  const navigate = useNavigate();
-
   return (
     <div className="patient-page">
       <PatientNav activePage="settings" />
@@ -17,7 +14,7 @@ function PatientSettings() {
             <h2>Patient Settings</h2>
 
             <p>
-              Manage your profile, caregiver, and emergency contact.
+              Manage your profile and caregiver.
             </p>
           </div>
         </section>
@@ -39,22 +36,6 @@ function PatientSettings() {
             <div className="full-width">
               <label>Email</label>
               <input type="email" placeholder="you@example.com" />
-            </div>
-          </div>
-        </section>
-
-        <section className="content-card">
-          <h3>Emergency Contact</h3>
-
-          <div className="settings-grid">
-            <div>
-              <label>Name</label>
-              <input type="text" placeholder="Full name" />
-            </div>
-
-            <div>
-              <label>Phone</label>
-              <input type="tel" placeholder="555-0000" />
             </div>
           </div>
         </section>

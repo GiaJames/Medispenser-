@@ -192,7 +192,7 @@ function CaregiverSetup() {
           </div>
 
           <div>
-            <h1>MediSpenser</h1>
+            <h1>MeDispenser</h1>
             <p>Caregiver Setup</p>
           </div>
         </div>
@@ -332,7 +332,7 @@ function CaregiverSetup() {
 
               <p className="setup-description">
                 Enter the email address associated with
-                the patient's MediSpenser account.
+                the patient's MeDispenser account.
               </p>
 
               <div className="setup-grid">
@@ -425,7 +425,7 @@ function CaregiverSetup() {
 
               <p className="setup-description">
                 Choose which medication events you want
-                MediSpenser to alert you about.
+                MeDispenser to alert you about.
               </p>
 
               <div className="notification-list">
@@ -462,7 +462,7 @@ function CaregiverSetup() {
                     </strong>
 
                     <p>
-                      Notify me when MediSpenser
+                      Notify me when MeDispenser
                       successfully dispenses medication.
                     </p>
                   </div>

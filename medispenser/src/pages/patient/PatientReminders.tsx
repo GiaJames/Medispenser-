@@ -1,10 +1,7 @@
-import { useNavigate } from "react-router-dom";
 import "./PatientPages.css";
 import PatientNav from "./PatientNav";
 
 function PatientReminders() {
-  const navigate = useNavigate();
-
   return (
     <div className="patient-page">
       <PatientNav activePage="reminders" />
@@ -17,7 +14,7 @@ function PatientReminders() {
             <h2>Reminder Settings</h2>
 
             <p>
-              Choose how MediSpenser reminds you when medication is due.
+              Choose how MeDispenser reminds you when medication is due.
             </p>
           </div>
         </section>

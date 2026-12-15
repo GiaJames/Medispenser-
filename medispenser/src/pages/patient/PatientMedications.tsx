@@ -334,12 +334,6 @@ function PatientMedications() {
   return `${hour % 12 || 12}:${minute} ${period}`;
 };
 
-  const logout = () => {
-    localStorage.removeItem("token");
-
-    navigate("/");
-  };
-
   return (
     <div className="medications-page">
 
@@ -360,7 +354,7 @@ function PatientMedications() {
 
             <p>
               Manage the medications
-              MediSpenser is tracking.
+              MeDispenser is tracking.
             </p>
           </div>
 

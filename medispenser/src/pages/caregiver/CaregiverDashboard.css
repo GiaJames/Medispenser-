@@ -29,6 +29,13 @@
   gap: 12px;
 
   margin-right: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
 }
 
 .caregiver-logo {

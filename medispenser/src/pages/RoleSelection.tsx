@@ -19,7 +19,7 @@ function RoleSelection() {
 
           <p className="role-label">MEDISPENSER SETUP</p>
 
-          <h1>How will you use MediSpenser?</h1>
+          <h1>How will you use ?</h1>
 
           <p className="role-description">
             Choose the option that best describes you.
@@ -61,7 +61,7 @@ function RoleSelection() {
         </div>
 
         <p className="role-note">
-          Patients can use MediSpenser with or without a caregiver.
+          Patients can use  with or without a caregiver.
         </p>
       </div>
     </div>
