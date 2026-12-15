@@ -15,6 +15,7 @@ import { Medication } from "../medications/medication.entity";
 
 import { CaregiverPatient } from "./caregiver-patient.entity";
 import { DosesService } from "../doses/doses.service";
+import * as argon2 from "argon2";
 
 @Injectable()
 export class CaregiversService {
@@ -22,6 +23,99 @@ export class CaregiversService {
     private readonly em: EntityManager,
     private readonly dosesService: DosesService,
   ) {}
+
+  async connectPatient(
+    caregiverId: number,
+    data: {
+      patientEmail: string;
+      patientPassword: string;
+      relationship?: string;
+    },
+  ) {
+    const caregiver = await this.em.findOne(User, {
+      id: caregiverId,
+    });
+
+    if (!caregiver) {
+      throw new NotFoundException("Caregiver account not found.");
+    }
+
+    if (caregiver.role !== UserRole.CAREGIVER) {
+      throw new BadRequestException(
+        "This account is not a caregiver account.",
+      );
+    }
+
+    if (!data.patientEmail || !data.patientPassword) {
+      throw new BadRequestException(
+        "Patient email and password are required.",
+      );
+    }
+
+    const patient = await this.em.findOne(User, {
+      email: data.patientEmail.trim().toLowerCase(),
+    });
+
+    if (!patient) {
+      throw new NotFoundException(
+        "No patient account was found with that email.",
+      );
+    }
+
+    if (patient.role !== UserRole.PATIENT) {
+      throw new BadRequestException(
+        "The selected account is not a patient account.",
+      );
+    }
+
+    const passwordMatches = await argon2.verify(
+      patient.passwordHash,
+      data.patientPassword,
+    );
+
+    if (!passwordMatches) {
+      throw new BadRequestException(
+        "The patient email or password is incorrect.",
+      );
+    }
+
+    const existingConnection =
+      await this.em.findOne(CaregiverPatient, {
+        caregiverId,
+        patientId: patient.id,
+      });
+
+    if (existingConnection) {
+      throw new BadRequestException(
+        "This patient is already connected to your caregiver account.",
+      );
+    }
+
+    const connection = this.em.create(CaregiverPatient, {
+      caregiverId,
+      patientId: patient.id,
+      relationship: data.relationship?.trim() || null,
+      missedDoseAlerts: true,
+      dispenseAlerts: true,
+      refillAlerts: true,
+      createdAt: new Date(),
+    });
+
+    await this.em.persist(connection).flush();
+
+    caregiver.setupComplete = true;
+    await this.em.flush();
+
+    return {
+      message: "Patient connected successfully.",
+      patient: {
+        id: patient.id,
+        name: patient.name,
+        email: patient.email,
+        relationship: connection.relationship,
+      },
+    };
+  }
 
   async completeSetup(
     caregiverId: number,
